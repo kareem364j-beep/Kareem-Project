@@ -3,871 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kemo | عالم الذكاء الاصطناعي</title>
-
+<title>بحث التحول الرقمي والهوية | كيمو أحمد</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --navy: #071a35;
-  --blue: #1769ff;
-  --cyan: #25d9e8;
-  --light: #f3f7ff;
-  --text: #263750;
-}
-
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: 'Cairo', Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.9;
-}
-
-/* Navigation */
-
-nav {
-  background: rgba(7,26,53,.97);
-  color: white;
-  padding: 14px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 4px 20px #071a3530;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--cyan);
-}
-
-.nav-links {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--cyan);
-}
-
-/* Hero */
-
-.hero {
-  background: linear-gradient(125deg, #071a35, #104c91, #087dba);
-  color: white;
-  padding: 85px 20px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin: 10px 0;
-}
-
-.hero p {
-  color: #d7eaff;
-  max-width: 700px;
-  margin: 12px auto;
-}
-
-.hero-art {
-  width: 150px;
-  height: 150px;
-  margin: 0 auto 20px;
-  border-radius: 35px;
-  background: linear-gradient(135deg, #25d9e8, #1769ff);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 15px 45px #25d9e855;
-  font-size: 75px;
-  transform: rotate(-5deg);
-}
-
-.author {
-  display: inline-block;
-  background: #ffffff20;
-  border: 1px solid #ffffff50;
-  border-radius: 30px;
-  padding: 5px 22px;
-  margin: 15px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--cyan);
-  color: var(--navy);
-  padding: 12px 25px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: .3s;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px #25d9e855;
-}
-
-/* Main */
-
-.container {
-  width: min(1100px, 92%);
-  margin: 45px auto;
-}
-
-.section {
-  background: white;
-  padding: 30px;
-  border-radius: 20px;
-  margin-bottom: 28px;
-  box-shadow: 0 8px 30px #163b6510;
-  border: 1px solid #e5edfa;
-  scroll-margin-top: 90px;
-}
-
-h2 {
-  color: #1259b6;
-  font-size: 23px;
-  border-right: 5px solid var(--cyan);
-  padding-right: 15px;
-  margin-top: 0;
-}
-
-h3 {
-  color: #087dba;
-  font-size: 19px;
-}
-
-p {
-  text-align: justify;
-}
-
-ul, ol {
-  padding-right: 25px;
-}
-
-li {
-  margin-bottom: 9px;
-}
-
-/* Cards */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin: 25px 0;
-}
-
-.card {
-  background: linear-gradient(145deg, #f0f7ff, #e5faff);
-  border: 1px solid #d6e9fa;
-  padding: 22px;
-  border-radius: 17px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px #1769ff20;
-}
-
-.card-icon {
-  font-size: 38px;
-}
-
-/* Code */
-
-.code-box {
-  background: #091a31;
-  color: #70e6dc;
-  direction: ltr;
-  text-align: left;
-  padding: 22px;
-  border-radius: 15px;
-  overflow-x: auto;
-  font-family: Consolas, monospace;
-  font-size: 14px;
-  border: 1px solid #23446b;
-}
-
-/* Diagram */
-
-.diagram-card {
-  background: #f1f7ff;
-  border-radius: 15px;
-  padding: 15px;
-  overflow-x: auto;
-  border: 1px solid #d9e8fa;
-}
-
-/* References */
-
-.references-box {
-  background: #f3f8ff;
-  padding: 20px;
-  border-radius: 15px;
-}
-
-/* Footer */
-
-footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
-}
-
-footer span {
-  color: var(--cyan);
-}
-
-/* Responsive */
-
-@media(max-width:650px) {
-  nav {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .nav-links {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .section {
-    padding: 20px;
-  }
-
-  .hero {
-    padding: 55px 15px;
-  }
-}
-
-.hidden-section {
-  display: none;
-}
-
-@media print {
-  nav, .hero button, .print-btn {
-    display: none;
-  }
-
-  body {
-    background: white;
-  }
-
-  .section {
-    box-shadow: none;
-    break-inside: avoid;
-  }
-}
+* { box-sizing: border-box; }
+body { font-family: Arial; background: #0f0f1a; color: white; margin: 0; line-height: 1.9; }
+header { background: linear-gradient(135deg, #6c5ce7, #00b894); padding: 35px 20px; text-align: center; }
+header h1 { margin: 0; font-size: 32px; }
+header p { margin: 5px 0 20px; font-size: 18px; }
+nav a { display: inline-block; background: white; color: #6c5ce7; padding: 10px 22px; margin: 5px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 17px; }
+nav a:hover { background: #ffeaa7; }
+.hero { width: 100%; max-height: 380px; object-fit: cover; display: block; }
+.box { background: #1e1e2e; margin: 25px auto; padding: 30px; width: 92%; max-width: 850px; border-radius: 20px; }
+h2.title { text-align: center; color: #a29bfe; font-size: 25px; line-height: 1.6; }
+h3 { color: #00d2a8; margin-top: 35px; font-size: 22px; border-right: 5px solid #6c5ce7; padding-right: 12px; }
+p, li { font-size: 18px; }
+p { text-align: justify; }
+img.section { width: 100%; border-radius: 15px; margin: 15px 0; }
+.card { background: #2a2a40; padding: 20px; border-radius: 15px; margin: 15px 0; }
+.footer { text-align: center; color: #aaa; padding: 25px; }
+.btn { display: block; text-align: center; background: #6c5ce7; color: white; padding: 15px; border-radius: 15px; text-decoration: none; font-size: 20px; font-weight: bold; margin-top: 30px; }
 </style>
 </head>
-
 <body>
 
+<header>
+<h1>موقعي الشخصي 🚀</h1>
+<p>أنا كيمو أحمد</p>
 <nav>
-  <div class="logo">KEMO AI</div>
-
-  <div class="nav-links">
-    <a href="#home">الرئيسية</a>
-    <a href="#about">الذكاء الاصطناعي</a>
-    <a href="#research">البحث</a>
-    <a href="#diagram">المخطط</a>
-    <a href="#references">المراجع</a>
-  </div>
+<a href="index.html">🏠 البحث</a>
+<a href="ai.html">🤖 صفحة الـ AI</a>
+<a href="about.html">👤 عني</a>
 </nav>
-
-<header class="hero" id="home">
-
-  <div class="hero-art">🤖</div>
-
-  <h1>عالم الذكاء الاصطناعي</h1>
-
-  <p>
-    اكتشف كيف تعمل الأنظمة الذكية وكيف يمكن استخدام البرمجة
-    في حل المشكلات وتحليل البيانات.
-  </p>
-
-  <div class="author">إعداد: كريم أحمد</div>
-  <br>
-
-  <a href="#about" class="btn">اكتشف المزيد ←</a>
-
 </header>
 
-<main class="container" id="research">
-
-<section class="section" id="about">
-
-  <h2>1. مفهوم الذكاء الاصطناعي</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="card-icon">🧠</div>
-      <h3>التفكير والتحليل</h3>
-      <p>محاكاة بعض قدرات الإنسان في الفهم والاستنتاج.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>تحليل البيانات</h3>
-      <p>استخراج الأنماط والمعلومات من البيانات.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">💻</div>
-      <h3>البرمجة</h3>
-      <p>استخدام البرمجيات لتنفيذ المهام وحل المشكلات.</p>
-    </div>
-
-  </div>
-
-  <p>
-    الذكاء الاصطناعي (Artificial Intelligence) هو فرع من علوم الحاسب
-    يهدف إلى بناء أنظمة وبرمجيات قادرة على محاكاة جوانب من الذكاء البشري،
-    مثل الفهم، والاستنتاج، والتعرف على الأنماط، واتخاذ القرار،
-    والتعلّم من البيانات دون الحاجة إلى كتابة كل تفصيلة يدويًا.
-  </p>
-
-  <p>
-    في التطبيقات العملية، ينقسم العمل غالبًا إلى نهجين:
-    <strong>البرمجة التقليدية</strong> التي تعتمد على قواعد صريحة يكتبها المبرمج،
-    و<strong>تعلّم الآلة</strong> الذي يستخرج الأنماط من الأمثلة والبيانات.
-  </p>
-
-</section>
-
-<section class="section">
-
-  <h2>2. حل مشكلة تصنيف البريد المزعج بالبرمجة التقليدية</h2>
-
-  <p>
-    في البرمجة التقليدية، لا يتعلّم النظام معنى الإزعاج من تلقاء نفسه؛
-    بل يترجم المبرمج خبرته إلى مجموعة من القواعد الشرطية
-    (if / else)، والقوائم السوداء، والتعابير النمطية لفحص كل رسالة
-    واردة وإعطائها درجة خطورة.
-  </p>
-
-  <h3>آلية الحل خطوة بخطوة</h3>
-
-  <ol>
-    <li><strong>تنظيف النص:</strong> توحيد حروف الرسالة وإزالة الرموز الزائدة.</li>
-    <li><strong>فحص الكلمات المفتاحية:</strong> البحث عن عبارات شائعة في الرسائل المزعجة.</li>
-    <li><strong>فحص المرسل والروابط:</strong> مقارنة نطاق المرسل بالقوائم السوداء.</li>
-    <li><strong>حساب النتيجة:</strong> تصنيف الرسالة حسب درجة الإزعاج.</li>
-  </ol>
-
-  <h3>مثال تطبيقي مبسط بـ JavaScript</h3>
-
-  <div class="code-box"><pre>function classifyEmailTraditional(email) {
-  const text = `${email.subject} ${email.body}`.toLowerCase();
-
-  const spamKeywords = [
-    "اربح الآن",
-    "مجانًا",
-    "جائزة",
-    "click here",
-    "free money"
-  ];
-
-  const blockedDomains = [
-    "promo-spam.example",
-    "win-fast.example"
-  ];
-
-  let score = 0;
-
-  for (const word of spamKeywords) {
-    if (text.includes(word)) score += 2;
-  }
-
-  if (blockedDomains.includes(email.senderDomain)) {
-    score += 5;
-  }
-
-  const linksCount = (text.match(/https?:\/\//g) || []).length;
-
-  if (linksCount >= 3) score += 2;
-
-  return score >= 4
-    ? "SPAM (بريد مزعج)"
-    : "HAM (بريد سليم)";
-}</pre></div>
-
-  <h3>عيوب البرمجة التقليدية</h3>
-
-  <ul>
-    <li>سهولة الالتفاف على القواعد الثابتة.</li>
-    <li>الحاجة إلى تحديث القوائم باستمرار.</li>
-    <li>احتمال تصنيف رسائل سليمة على أنها مزعجة.</li>
-  </ul>
-
-</section>
-
-<section class="section" id="diagram">
-
-  <h2>3. مخطط خطوات النهج التقليدي ومهام المبرمج</h2>
-
-  <div class="diagram-card">
-
-    <svg viewBox="0 0 840 430"
-      width="100%" height="auto"
-      role="img"
-      aria-label="مخطط تصنيف البريد المزعج">
-
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10"
-          refX="8" refY="5" markerWidth="7"
-          markerHeight="7" orient="auto">
-          <path d="M0 1 L10 5 L0 9z" fill="#1769aa"/>
-        </marker>
-      </defs>
-
-      <text x="270" y="30" text-anchor="middle"
-        font-size="16" font-weight="bold" fill="#071a35">
-        خطوات تنفيذ النظام
-      </text>
-
-      <text x="690" y="30" text-anchor="middle"
-        font-size="16" font-weight="bold" fill="#1769aa">
-        مهام المبرمج
-      </text>
-
-      <line x1="535" y1="15" x2="535" y2="410"
-        stroke="#b9cde5" stroke-dasharray="6,6"/>
-
-      <rect x="130" y="55" width="280" height="52"
-        rx="10" fill="#dff5ff" stroke="#1769aa" stroke-width="2"/>
-
-      <text x="270" y="86" text-anchor="middle"
-        font-size="14" font-weight="bold" fill="#071a35">
-        1. استقبال وتنظيف الرسالة
-      </text>
-
-      <rect x="560" y="55" width="260" height="52"
-        rx="10" fill="#e5edfa" stroke="#718096"/>
-
-      <text x="690" y="86" text-anchor="middle"
-        font-size="13" fill="#263750">
-        تحديد الحقول وتوحيد النص
-      </text>
-
-      <line x1="270" y1="107" x2="270" y2="138"
-        stroke="#1769aa" stroke-width="2" marker-end="url(#arrow)"/>
-
-      <rect x="130" y="142" width="280" height="52"
-        rx="10" fill="#dff5ff" stroke="#1769aa" stroke-width="2"/>
-
-      <text x="270" y="173" text-anchor="middle"
-        font-size="14" font-weight="bold" fill="#071a35">
-        2. تطبيق القواعد والشروط
-      </text>
-
-      <rect x="560" y="142" width="260" height="52"
-        rx="10" fill="#e5edfa" stroke="#718096"/>
-
-      <text x="690" y="173" text-anchor="middle"
-        font-size="13" fill="#263750">
-        كتابة القواعد والكلمات المحظورة
-      </text>
-
-      <line x1="270" y1="194" x2="270" y2="225"
-        stroke="#1769aa" stroke-width="2" marker-end="url(#arrow)"/>
-
-      <rect x="130" y="229" width="280" height="52"
-        rx="10" fill="#dff5ff" stroke="#1769aa" stroke-width="2"/>
-
-      <text x="270" y="260" text-anchor="middle"
-        font-size="14" font-weight="bold" fill="#071a35">
-        3. حساب درجة الإزعاج
-      </text>
-
-      <rect x="560" y="229" width="260" height="52"
-        rx="10" fill="#e5edfa" stroke="#718096"/>
-
-      <text x="690" y="260" text-anchor="middle"
-        font-size="13" fill="#263750">
-        تحديد أوزان الشروط والحد الفاصل
-      </text>
-
-      <line x1="270" y1="281" x2="270" y2="312"
-        stroke="#1769aa" stroke-width="2" marker-end="url(#arrow)"/>
-
-      <polygon points="270,316 410,352 270,388 130,352"
-        fill="#fff2c6" stroke="#b7791f" stroke-width="2"/>
-
-      <text x="270" y="357" text-anchor="middle"
-        font-size="13" font-weight="bold" fill="#744210">
-        هل Score ≥ الحد؟
-      </text>
-
-      <rect x="560" y="326" width="260" height="52"
-        rx="10" fill="#e5edfa" stroke="#718096"/>
-
-      <text x="690" y="357" text-anchor="middle"
-        font-size="13" fill="#263750">
-        اختبار الحالات وتحديث القواعد
-      </text>
-
-      <text x="120" y="416" text-anchor="middle"
-        font-size="13" font-weight="bold" fill="#c53030">
-        نعم ← Spam
-      </text>
-
-      <text x="415" y="416" text-anchor="middle"
-        font-size="13" font-weight="bold" fill="#2f855a">
-        لا ← Inbox
-      </text>
-
-    </svg>
-
-  </div>
-
-</section>
-
-<section class="section" id="references">
-
-  <h2>4. المراجع</h2>
-
-  <div class="references-box">
-
-    <ol>
-      <li>
-        Russell, S., & Norvig, P. —
-        Artificial Intelligence: A Modern Approach.
-      </li>
-
-      <li>
-        MDN Web Docs —
-        HTML, CSS & JavaScript Reference.
-      </li>
-
-      <li>
-        هذه المراجع إرشادية عامة للمذاكرة والتوثيق الأكاديمي.
-      </li>
-    </ol>
-
-  </div>
-
-</section>
-
-<section class="section">
-
-  <h2>📌 ملاحظة</h2>
-
-  <p>
-    يمكن تطوير هذا المشروع مستقبلًا بإضافة تطبيقات عملية
-    واختبارات تفاعلية وأمثلة أخرى على استخدام الذكاء الاصطناعي.
-  </p>
-
-  <button class="btn print-btn" onclick="window.print()">
-    🖨️ طباعة البحث / PDF
-  </button>
-
-  <button class="btn" id="toggleBtn">
-    إخفاء / إظهار البحث
-  </button>
-
-</section>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEMO AI | الذكاء الاصطناعي</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #071a35;
-  color: white;
-  line-height: 1.9;
-}
-
-nav {
-  background: #0d2547;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  color: #25d9e8;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 9px;
-  transition: .3s;
-}
-
-nav a:hover {
-  color: #25d9e8;
-}
-
-.hero {
-  text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(135deg,#0b3263,#087dba);
-}
-
-.hero h1 {
-  font-size: 42px;
-  margin: 10px;
-}
-
-.hero p {
-  color: #d5edff;
-  font-size: 18px;
-}
-
-.robot {
-  font-size: 85px;
-  margin-bottom: 10px;
-}
-
-.container {
-  max-width: 1050px;
-  margin: 40px auto;
-  padding: 20px;
-}
-
-.section {
-  background: #102b4d;
-  padding: 28px;
-  border-radius: 18px;
-  margin-bottom: 25px;
-  border: 1px solid #21476d;
-}
-
-h2 {
-  color: #25d9e8;
-  border-right: 4px solid #25d9e8;
-  padding-right: 12px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.card {
-  background: #17395f;
-  padding: 22px;
-  border-radius: 15px;
-  text-align: center;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-7px);
-  background: #205080;
-}
-
-.card .icon {
-  font-size: 45px;
-}
-
-.card h3 {
-  color: #25d9e8;
-}
-
-.image {
-  width: 100%;
-  max-height: 330px;
-  object-fit: cover;
-  border-radius: 15px;
-  margin-top: 15px;
-}
-
-footer {
-  background: #041124;
-  text-align: center;
-  padding: 30px;
-  color: #25d9e8;
-}
-
-@media(max-width:600px) {
-  .hero h1 {
-    font-size: 30px;
-  }
-  nav {
-    justify-content: center;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<nav>
-  <div class="logo">KEMO AI</div>
-
-  <div>
-    <a href="index.html">الرئيسية</a>
-    <a href="ai.html">الذكاء الاصطناعي</a>
-    <a href="research.html">الأبحاث</a>
-    <a href="about.html">من نحن</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="robot">🤖</div>
-  <h1>عالم الذكاء الاصطناعي</h1>
-  <p>اكتشف التكنولوجيا التي تغير مستقبل العالم</p>
-</header>
-
-<main class="container">
-
-<section class="section">
-  <h2>ما هو الذكاء الاصطناعي؟</h2>
-
-  <p>
-    الذكاء الاصطناعي هو أحد فروع علوم الحاسب،
-    ويهدف إلى تطوير أنظمة تستطيع تنفيذ مهام
-    تتطلب عادةً قدرات بشرية مثل التعلم والتحليل
-    والتعرف على الأنماط وحل المشكلات.
-  </p>
-
-  <img class="image"
-  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200"
-  alt="رسم توضيحي للذكاء الاصطناعي">
-</section>
-
-<section class="section">
-  <h2>مجالات الذكاء الاصطناعي</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🧠</div>
-      <h3>تعلم الآلة</h3>
-      <p>أنظمة تتعلم الأنماط من البيانات والأمثلة.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">💬</div>
-      <h3>معالجة اللغة</h3>
-      <p>فهم النصوص واللغة البشرية والتعامل معها.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">👁️</div>
-      <h3>الرؤية الحاسوبية</h3>
-      <p>تحليل الصور والتعرف على الأشياء.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>الروبوتات</h3>
-      <p>تطوير أنظمة آلية لتنفيذ مهام مختلفة.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section">
-  <h2>أهمية الذكاء الاصطناعي</h2>
-
-  <ul>
-    <li>المساعدة في تحليل كميات كبيرة من البيانات.</li>
-    <li>تطوير التعليم وأساليب التعلم.</li>
-    <li>دعم الأبحاث والاكتشافات العلمية.</li>
-    <li>تحسين الخدمات والتطبيقات الرقمية.</li>
-    <li>المساعدة في حل المشكلات المعقدة.</li>
-  </ul>
-</section>
-
-<section class="section">
-  <h2>مستقبل الذكاء الاصطناعي</h2>
-
-  <p>
-    من المتوقع أن يستمر الذكاء الاصطناعي في التطور،
-    وأن يكون له دور مهم في مجالات التعليم والطب
-    والصناعة والبحث العلمي.
-    ويجب استخدامه بطريقة مسؤولة مع الاهتمام
-    بالخصوصية والدقة والتحيز.
-  </p>
-</section>
-
-<div style="text-align:center; margin:30px;">
-  <a href="ai.html" style="
-    display:inline-block;
-    background:#2563eb;
-    color:white;
-    padding:15px 30px;
-    border-radius:12px;
-    text-decoration:none;
-    font-weight:bold;">
-    🚀 ادخل إلى عالم الذكاء الاصطناعي
-  </a>
+<img class="hero" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200" alt="التعليم">
+
+<div class="box">
+<h2 class="title">أثر تطبيق أساليب التحول الرقمي على تعزيز الهوية الثقافية واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية</h2>
+
+<h3>المقدمة</h3>
+<p>شهدت مصر في السنوات الأخيرة تحولاً كبيراً في منظومة التعليم، خاصة في المرحلة الثانوية، من خلال إدخال التابلت والمنصات الرقمية وبنك المعرفة المصري. ولم يعد التحول الرقمي مجرد وسيلة لتوصيل المعلومة، بل أصبح عاملاً مؤثراً في تشكيل وعي الطالب وثقافته ولغته وانتمائه. ويهدف هذا البحث إلى التعرف على أثر أساليب التحول الرقمي في تعزيز الهوية الثقافية واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية.</p>
+
+<h3>أولاً: التحول الرقمي في التعليم المصري</h3>
+<img class="section" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000" alt="التعلم الرقمي">
+<p>التحول الرقمي في التعليم يعني الانتقال من الاعتماد على الكتاب الورقي والتلقين، إلى بيئة تعليمية تفاعلية تعتمد على المنصات والمحتوى الرقمي والتعلم الذاتي.</p>
+<ul>
+<li>التابلت المدرسي في المرحلة الثانوية</li>
+<li>بنك المعرفة المصري الذي أُطلق عام 2016</li>
+<li>المنصات التعليمية مثل مدرستنا وحصص مصر</li>
+<li>الامتحانات الإلكترونية وبنوك الأسئلة</li>
+</ul>
+
+<h3>ثانياً: الهوية الثقافية واللغوية</h3>
+<img class="section" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1000" alt="المكتبة والثقافة">
+<p>الهوية الثقافية هي شعور الطالب بالانتماء إلى مجتمعه المصري واعتزازه بتاريخه وقيمه وتراثه. أما الهوية اللغوية فهي ارتباطه باللغة العربية وقدرته على استخدامها استخداماً صحيحاً، لأن اللغة هي حاملة الثقافة والذاكرة.</p>
+
+<h3>ثالثاً: الأثر الإيجابي ✅</h3>
+<div class="card">
+<ul>
+<li>نشر الثقافة والتراث المصري رقمياً عبر بنك المعرفة والمكتبات الرقمية</li>
+<li>تحويل الطالب من مستهلك للمحتوى إلى منتج له باللغة العربية</li>
+<li>تعزيز الانتماء ومعرفة التاريخ المصري بسهولة</li>
+<li>تنمية مهارات التحدث والكتابة الإبداعية</li>
+</ul>
 </div>
-</main>
 
-<footer>
-  <h2>KEMO AI</h2>
-  إعداد: كريم أحمد © 2026
-</footer>
+<h3>رابعاً: الأثر السلبي والتحديات ⚠️</h3>
+<div class="card">
+<ul>
+<li>انتشار الفرانكو والعبارات الأجنبية بدلاً من العربية السليمة</li>
+<li>الانفتاح غير المنضبط على ثقافات أخرى قد يضعف القيم المحلية</li>
+<li>ضعف اللغة العربية بسبب الاعتماد على الاختصارات والرموز</li>
+<li>تفضيل المحتوى الترفيهي على المحتوى الثقافي والقراءة</li>
+</ul>
+</div>
 
-</body>
-</html>
-</main>
+<h3>خامساً: كيف نعزز الهوية بالتحول الرقمي؟</h3>
+<ul>
+<li>إنتاج محتوى رقمي مصري جذاب باللغة العربية</li>
+<li>تكليف الطلاب بمشروعات رقمية عن التراث المصري</li>
+<li>تدريب المعلمين على توظيف المنصات لخدمة اللغة والثقافة</li>
+<li>الكتابة بالحروف العربية في الأبحاث والمنصات التعليمية</li>
+</ul>
 
-<footer>
-  <h2 style="color:white;border:0">KEMO AI</h2>
-  <p style="text-align:center">
-    موقع تعليمي عن الذكاء الاصطناعي والبرمجة
-  </p>
-  <span>إعداد: كريم أحمد © 2026</span>
-</footer>
+<h3>الخاتمة</h3>
+<p>التحول الرقمي سلاح ذو حدين، فهو يفتح أمام الطالب أبواب المعرفة ويمنحه أدوات حديثة للتعبير عن هويته، لكنه قد يضعف ارتباطه بلغته وتراثه إذا غاب التوجيه. لذلك فإن تعزيز الهوية لا يكون برفض التكنولوجيا، بل بحسن توظيفها وجعل اللغة العربية والثقافة المصرية حاضرة بقوة في الفضاء الرقمي.</p>
 
-<script>
-const toggleBtn = document.getElementById("toggleBtn");
-const researchContent = document.getElementById("research");
+<a class="btn" href="ai.html">روح لصفحة الـ AI 🤖</a>
+</div>
 
-toggleBtn.addEventListener("click", () => {
-  researchContent.classList.toggle("hidden-section");
-});
-</script>
-
+<div class="footer">تم إعداد هذا الموقع بواسطة كيمو أحمد © 2026</div>
 </body>
 </html>
