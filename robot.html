@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الروبوت | كيمو أحمد</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial; background: #0f0f1a; color: white; margin: 0; }
+header { background: linear-gradient(135deg, #6c5ce7, #00b894); padding: 35px 20px; text-align: center; }
+header h1 { margin: 0; font-size: 32px; }
+header p { margin: 5px 0 20px; font-size: 18px; }
+nav a { display: inline-block; background: white; color: #6c5ce7; padding: 10px 18px; margin: 5px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 16px; }
+.box { background: #1e1e2e; margin: 25px auto; padding: 20px; width: 94%; max-width: 800px; border-radius: 20px; }
+#chat { height: 380px; overflow-y: auto; padding: 10px; }
+.msg { padding: 12px 16px; border-radius: 18px; margin: 10px 0; font-size: 18px; line-height: 1.7; max-width: 85%; }
+.bot { background: #2a2a40; }
+.user { background: #6c5ce7; margin-right: auto; }
+.row { display: flex; gap: 10px; margin-top: 15px; }
+input { flex: 1; padding: 15px; border-radius: 15px; border: none; font-size: 18px; }
+button { background: #00b894; color: white; border: none; padding: 15px 25px; border-radius: 15px; font-size: 18px; font-weight: bold; cursor: pointer; }
+.hint { text-align: center; color: #aaa; font-size: 16px; line-height: 1.9; }
+.footer { text-align: center; color: #aaa; padding: 25px; }
+</style>
+</head>
+<body>
+<header>
+<h1>روبوت كيمو 🤖</h1>
+<p>اتكلم مع الروبوت واسأله</p>
+<nav>
+<a href="index.html">🏠 البحث</a>
+<a href="ai.html">🤖 صفحة الـ AI</a>
+<a href="robot.html">💬 الروبوت</a>
+<a href="about.html">👤 عني</a>
+</nav>
+</header>
+
+<div class="box">
+<div id="chat">
+<div class="msg bot">🤖 أهلا بيك، أنا روبوت كيمو. اسألني عن البرمجة أو الذكاء الاصطناعي أو الموقع.</div>
+</div>
+<div class="row">
+<input id="text" placeholder="اكتب سؤالك هنا...">
+<button onclick="send()">ابعت</button>
+</div>
+<p class="hint">جرب تكتب: ازيك، يعني ايه برمجة، يعني ايه ذكاء اصطناعي، مين عمل الموقع، نكتة</p>
+</div>
+
+<div class="footer">تم إعداد هذا الموقع بواسطة كيمو أحمد © 2026</div>
+
+<script>
+function add(text, who) {
+  var chat = document.getElementById("chat");
+  var div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+function reply(q) {
+  if (q.includes("ازيك") || q.includes("عامل ايه")) return "🤖 أنا تمام الحمد لله، انت عامل ايه؟";
+  if (q.includes("سلام")) return "🤖 وعليكم السلام، نورت موقع كيمو.";
+  if (q.includes("برمجة")) return "🤖 البرمجة هي إننا نكتب تعليمات للكمبيوتر عشان يعمل اللي احنا عايزينه، زي المواقع والألعاب والتطبيقات.";
+  if (q.includes("ذكاء") || q.includes("ai")) return "🤖 الذكاء الاصطناعي هو إن الكمبيوتر يتعلم من البيانات ويفهم الكلام والصور ويساعدنا في المذاكرة والبرمجة.";
+  if (q.includes("مين عمل") || q.includes("صاحب الموقع")) return "🤖 اللي عمل الموقع ده هو كيمو أحمد، وعمله بنفسه ونشره على الإنترنت.";
+  if (q.includes("اسمك")) return "🤖 اسمي روبوت كيمو، وأنا عايش في الموقع ده.";
+  if (q.includes("نكتة")) return "🤖 مرة مبرمج راح للدكتور قاله كل ما أنام أحلم بكود، قاله جرب تنام من غير ما تقفل القوس.";
+  if (q.includes("html")) return "🤖 HTML هي لغة عمل صفحات المواقع، بيها بنعمل العناوين والزراير والصور.";
+  if (q.includes("css")) return "🤖 CSS هي اللي بتلون الموقع وتظبط شكله وحجم الخط.";
+  if (q.includes("javascript") || q.includes("جافا")) return "🤖 JavaScript هي اللي بتخلي الموقع يتحرك ويرد عليك، زي ما أنا برد عليك دلوقتي.";
+  if (q.includes("شكرا")) return "🤖 العفو، أنا مبسوط إني ساعدتك.";
+  if (q.includes("باي") || q.includes("مع السلامة")) return "🤖 مع السلامة، تعالى زورني تاني.";
+  return "🤖 لسه بتعلم، اسألني عن البرمجة أو الذكاء الاصطناعي أو HTML أو قولي نكتة.";
+}
+function send() {
+  var input = document.getElementById("text");
+  var q = input.value.trim();
+  if (q == "") return;
+  add(q, "user");
+  input.value = "";
+  setTimeout(function() { add(reply(q.toLowerCase()), "bot"); }, 500);
+}
+document.getElementById("text").addEventListener("keydown", function(e) {
+  if (e.key == "Enter") send();
+});
+</script>
+</body>
+</html>
