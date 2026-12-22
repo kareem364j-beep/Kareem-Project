@@ -12,6 +12,71 @@
   .hint { background: #333; padding: 12px; margin: 10px 0; border-radius: 10px; }
   input { width: 90%; padding: 12px; font-size: 18px; border-radius: 10px; border: none; text-align: center; }
   #msg { font-size: 20px; min-height: 30px; }
+  body{
+  background:linear-gradient(135deg,#071a12,#0f5132,#198754) !important;
+  min-height:100vh;
+  margin:0;
+  padding:30px 15px;
+  box-sizing:border-box;
+}
+.box{
+  max-width:620px !important;
+  margin:30px auto !important;
+  padding:35px 25px !important;
+  background:rgba(255,255,255,.12) !important;
+  border:2px solid rgba(255,255,255,.35);
+  border-radius:30px !important;
+  box-shadow:0 20px 45px rgba(0,0,0,.4);
+  backdrop-filter:blur(8px);
+}
+h1,h2{
+  color:#fff !important;
+  font-size:46px !important;
+  margin:15px 0 30px !important;
+  text-shadow:0 4px 15px rgba(0,0,0,.5);
+}
+p{color:#fff !important;font-size:22px !important}
+button{
+  display:block;
+  width:100%;
+  margin:22px 0 !important;
+  padding:32px 15px !important;
+  font-size:38px !important;
+  font-weight:bold;
+  color:#fff !important;
+  background:linear-gradient(135deg,#16a34a,#065f46) !important;
+  border:2px solid rgba(255,255,255,.4) !important;
+  border-radius:25px !important;
+  box-shadow:0 12px 25px rgba(0,0,0,.35);
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{transform:translateY(-5px) scale(1.02)}
+button:nth-of-type(1)::before{
+  content:"🕵️‍♂️⚽";
+  display:block;
+  font-size:64px;
+  margin-bottom:12px;
+}
+button:nth-of-type(2)::before{
+  content:"❓🏆";
+  display:block;
+  font-size:64px;
+  margin-bottom:12px;
+}
+.option{
+  font-size:24px !important;
+  padding:18px 12px !important;
+}
+.option::before{content:none !important}
+input{
+  font-size:24px !important;
+  padding:16px !important;
+  border-radius:15px !important;
+  border:none !important;
+  width:85% !important;
+  text-align:center;
+}
 </style>
 </head>
 <body>
