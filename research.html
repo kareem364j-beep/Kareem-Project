@@ -1,147 +1,241 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مشروع البحث</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
-body{background:#eef3f8;color:#12314e}
-.hero{background:linear-gradient(135deg,#0b3b5e,#0e7c86);color:white;padding:55px 20px;text-align:center}
-.hero h1{font-size:34px;margin-bottom:12px}
-.hero p{line-height:1.9;opacity:.92;max-width:650px;margin:auto}
-.wrap{max-width:900px;margin:auto;padding:18px}
-.card{background:white;border-radius:22px;padding:24px;margin:16px 0;box-shadow:0 8px 25px rgba(0,0,0,.07);animation:up .7s ease both}
-.card h2{margin-bottom:12px}
-.card h3{margin:18px 0 8px;color:#0e7c86}
-.card p,.card li{line-height:2;color:#35566f}
-.card ul{padding-right:22px}
-.stats{display:flex;align-items:center;gap:18px}
-.num{font-size:48px;font-weight:bold;color:#0e7c86}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.chip{border:0;background:white;padding:12px 20px;border-radius:50px;cursor:pointer;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.25s}
-.chip:hover{transform:translateY(-3px)}
-.chip.active{background:#0e7c86;color:white}
-.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.member{background:white;border-radius:20px;padding:22px;text-align:center;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.07);transition:.25s}
-.member:hover{transform:translateY(-6px)}
-.member span{display:inline-block;background:#dff3f2;color:#0e7c86;padding:5px 12px;border-radius:50px;margin-bottom:10px;font-weight:bold}
-.flow{background:#eef7f7;border-radius:16px;padding:16px;text-align:center;line-height:2.1;font-weight:bold;color:#0b3b5e}
-#details{display:none}
-@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-
-<header class="hero">
-<h1>مشروع بحثي في مادة البرمجة</h1>
-<p>الذكاء الاصطناعي من البرمجة التقليدية إلى الشبكات العصبية والتعلم العميق</p>
-</header>
-
-<main class="wrap">
-<section class="card">
-<h2>عن المشروع</h2>
-<p>يتناول هذا المشروع تطور طرق حل المشكلات بالحاسوب، بداية من القواعد الصريحة التي يكتبها المبرمج بنفسه، وصولًا إلى الشبكات العصبية الاصطناعية التي تتعلم من البيانات. ويعرض مساهمة كل طالب في صفحة مستقلة.</p>
-</section>
-
-<section class="card stats">
-<div class="num">04</div>
-<div>
-<h2>باحثون · أربعة محاور</h2>
-<p>اختر اسم الطالب لفتح بحثه</p>
-</div>
-</section>
-
-<div class="chips" id="chips"></div>
-
-<h2 style="margin:20px 4px 6px">أعضاء فريق البحث</h2>
-<p style="margin:0 4px 14px;color:#5b7a90">اضغط على أي اسم لعرض بحثه التفصيلي.</p>
-<div class="members" id="members"></div>
-
-<section class="card" id="details"></section>
-</main>
-
-<script>
-const team=[
-{name:"كريم",topic:"البرمجة التقليدية وتصنيف البريد المزعج",html:`
-<h2>كريم · الذكاء الاصطناعي وتصنيف البريد المزعج بالبرمجة التقليدية</h2>
-<h3>ما هو الذكاء الاصطناعي؟</h3>
-<p>الذكاء الاصطناعي (AI) هو مجال في علوم الحاسوب يهدف إلى جعل الأنظمة قادرة على أداء مهام تحتاج عادةً إلى ذكاء بشري، مثل فهم اللغة، والتعرف على الصور، واتخاذ القرارات، وحل المشكلات.</p>
-<h3>المشكلة: تصنيف البريد المزعج</h3>
-<p>تصل إلى البريد الإلكتروني رسائل كثيرة، بعضها مهم وبعضها مزعج (Spam) مثل الإعلانات المضللة ورسائل الاحتيال. المطلوب أن يميز البرنامج بين الرسالة العادية والرسالة المزعجة تلقائيًا.</p>
-<h3>الحل بالبرمجة التقليدية</h3>
-<p>يكتب المبرمج قواعد صريحة يتبعها الحاسوب حرفيًا، مثل:</p>
-<ul>
-<li>إذا احتوت الرسالة على «اربح الآن» أو «جائزة مجانية»، تزداد نقاط الاشتباه.</li>
-<li>إذا كان المرسل مجهولًا، تضاف نقطة اشتباه.</li>
-<li>إذا احتوت الرسالة على روابط كثيرة، تضاف نقاط أخرى.</li>
-<li>إذا تجاوز مجموع النقاط حدًا معينًا، تُصنف الرسالة Spam.</li>
-</ul>
-<h3>مخطط خطوات هذا النهج</h3>
-<div class="flow">استقبال الرسالة ← فحص المرسل والعنوان والنص ← تطبيق القواعد وحساب النقاط ← بريد مزعج أو بريد عادي</div>
-<h3>مهام المبرمج</h3>
-<ul>
-<li>دراسة المشكلة وتحديد علامات الرسائل المزعجة.</li>
-<li>تحويل العلامات إلى قواعد واضحة وكتابة الكود.</li>
-<li>اختبار البرنامج على رسائل حقيقية.</li>
-<li>تحديث القواعد باستمرار مع ظهور أساليب جديدة.</li>
-</ul>
-<h3>الخلاصة</h3>
-<p>البرمجة التقليدية تعتمد على قواعد يكتبها الإنسان، وهي مناسبة للمشكلات الواضحة والثابتة، لكنها تحتاج تحديثًا يدويًا مستمرًا، وهو ما دفع لاحقًا إلى استخدام التعلم الآلي.</p>`},
-{name:"زياد محمد عبد الفتاح",topic:"الشبكات العصبية الاصطناعية في التعلم العميق",html:`
-<h2>زياد محمد عبد الفتاح · الشبكات العصبية الاصطناعية في التعلم العميق</h2>
-<h3>المقدمة</h3>
-<p>شهد العالم تطورًا كبيرًا في الذكاء الاصطناعي، وأصبحت الأنظمة الذكية قادرة على التعرف على الصور وفهم الكلام والترجمة وتحليل البيانات. ومن أهم هذه التقنيات التعلم العميق (Deep Learning) الذي يعتمد على الشبكات العصبية الاصطناعية المستوحاة بصورة عامة من الخلايا العصبية في الدماغ البشري.</p>
-<h3>مفهوم الشبكات العصبية الاصطناعية (ANN)</h3>
-<p>هي نماذج حسابية تتكون من وحدات تسمى الخلايا العصبية الاصطناعية (Neurons)، تتصل بروابط لها أوزان رقمية، وتعالج البيانات للوصول إلى نتائج. وتستخدم في التعرف على الوجوه والصور والصوت، وترجمة اللغات، وتحليل البيانات والتنبؤ.</p>
-<h3>مفهوم التعلم العميق</h3>
-<p>التعلم العميق فرع من التعلم الآلي يعتمد على شبكات عصبية بها عدة طبقات مخفية، تساعد النظام على اكتشاف الأنماط المعقدة. فعند التعرف على صور القطط مثلًا، يتعلم النظام الحواف والأشكال والتفاصيل تدريجيًا حتى يحدد الصورة.</p>
-<h3>التشابه مع الدماغ البشري</h3>
-<ul>
-<li>وحدات مترابطة تتواصل فيما بينها.</li>
-<li>معالجة المعلومات القادمة من الحواس أو البيانات.</li>
-<li>التعلم من الخبرة والتدريب.</li>
-<li>التعرف على الأنماط في الصور والنصوص والأصوات.</li>
-</ul>
-<h3>حدود هذا التشابه</h3>
-<ul>
-<li>الدماغ نظام بيولوجي معقد، والشبكة نموذج رياضي وحسابي.</li>
-<li>الإنسان يمتلك الوعي والمشاعر، والشبكة لا تمتلكهما.</li>
-<li>الإنسان يتعلم من تجارب محدودة، والنماذج العميقة تحتاج بيانات كثيرة.</li>
-<li>الدماغ يعتمد على عمليات بيولوجية وكيميائية، والشبكة على الحسابات والخوارزميات.</li>
-</ul>
-<h3>طبقات الشبكة العصبية</h3>
-<div class="flow">طبقة الإدخال Input Layer ← الطبقات المخفية Hidden Layers ← طبقة الإخراج Output Layer ← النتيجة</div>
-<ul>
-<li><b>طبقة الإدخال:</b> تستقبل البيانات الأولية.</li>
-<li><b>الطبقات المخفية:</b> تعالج البيانات وتستخرج الخصائص والأنماط.</li>
-<li><b>طبقة الإخراج:</b> تقدم النتيجة النهائية.</li>
-</ul>
-<h3>دور المبرمج</h3>
-<ul>
-<li>تحديد المشكلة وجمع البيانات وتجهيزها.</li>
-<li>تصميم الشبكة واختيار عدد الطبقات والوحدات.</li>
-<li>تدريب النموذج وتعديل الأوزان لتقليل الأخطاء.</li>
-<li>اختبار النموذج على بيانات جديدة وتحسين أدائه.</li>
-</ul>
-<h3>الخاتمة</h3>
-<p>الشبكات العصبية الاصطناعية جزء مهم من الذكاء الاصطناعي والتعلم العميق، تتعلم من البيانات وتكتشف الأنماط، لكنها مستوحاة من الدماغ وليست نسخة حقيقية منه، ويظل للمبرمج الدور الأساسي في تصميمها وتدريبها واختبارها.</p>`}
-];
-
-const chips=document.getElementById("chips");
-const members=document.getElementById("members");
-function show(i){
-document.querySelectorAll(".chip").forEach((c,x)=>c.classList.toggle("active",x===i+1));
-const d=document.getElementById("details");
-d.style.display="block";
-d.innerHTML=team[i].html;
-d.scrollIntoView({behavior:"smooth"});
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Arial, sans-serif;
 }
-chips.innerHTML='<button class="chip active" onclick="location.reload()">الرئيسية</button>';
-team.forEach((m,i)=>{
-chips.innerHTML+=`<button class="chip" onclick="show(${i})">${m.name}</button>`;
-members.innerHTML+=`<div class="member" onclick="show(${i})"><span>0${i+1}</span><h3>${m.name}</h3><p>${m.topic}</p></div>`;
-});
-</script>
-</body>
-</html>
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080d1b;
+  color: #eaf2ff;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #164b91 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #123c72 0, transparent 35%),
+    linear-gradient(135deg, #080d1b, #101d38);
+  color: white;
+  padding: 90px 20px 75px;
+  text-align: center;
+  border-bottom: 1px solid #25446d;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid #438bff33;
+  border-radius: 50%;
+  top: -130px;
+  right: -80px;
+  box-shadow: 0 0 80px #2675ff22;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 45px);
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ffffff, #71b7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  line-height: 2;
+  opacity: .85;
+  max-width: 700px;
+  margin: auto;
+  font-size: 17px;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 18px 60px;
+}
+
+.card {
+  background: linear-gradient(145deg, #15243e, #101b30);
+  border: 1px solid #294467;
+  border-radius: 22px;
+  padding: 28px;
+  margin: 20px 0;
+  box-shadow: 0 15px 40px #00000030;
+  animation: up .7s ease both;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: #438bff;
+  box-shadow: 0 15px 45px #1768c522;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  color: #80baff;
+}
+
+.card h3 {
+  margin: 22px 0 10px;
+  color: #55c5ff;
+}
+
+.card p,
+.card li {
+  line-height: 2.1;
+  color: #c2d0e4;
+}
+
+.card ul {
+  padding-right: 23px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: linear-gradient(120deg, #102c55, #153b70);
+}
+
+.num {
+  font-size: 55px;
+  font-weight: bold;
+  color: #64b5ff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.chip {
+  border: 1px solid #31547e;
+  background: #14243d;
+  color: #dceaff;
+  padding: 12px 23px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.chip:hover {
+  transform: translateY(-3px);
+  background: #1d416f;
+  border-color: #60aaff;
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #1675db, #2455bb);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 5px 20px #1675db55;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 17px;
+}
+
+.member {
+  background: linear-gradient(145deg, #162743, #101a2d);
+  border: 1px solid #2a4569;
+  border-radius: 20px;
+  padding: 25px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.member:hover {
+  transform: translateY(-7px);
+  border-color: #438bff;
+  box-shadow: 0 12px 30px #1264b522;
+}
+
+.member span {
+  display: inline-block;
+  background: #153e70;
+  color: #77bcff;
+  padding: 8px 15px;
+  border-radius: 50px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.member h3 {
+  margin-bottom: 12px;
+  color: white;
+}
+
+.member p {
+  color: #9eb4d0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.flow {
+  background: linear-gradient(135deg, #102c50, #173d67);
+  border: 1px solid #315d8d;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  line-height: 2.2;
+  font-weight: bold;
+  color: #9ed1ff;
+  margin: 15px 0;
+}
+
+#details {
+  display: none;
+  border-top: 3px solid #398bfa;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 65px 18px 55px;
+  }
+
+  .wrap {
+    padding: 18px 12px 40px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .stats {
+    gap: 15px;
+  }
+
+  .num {
+    font-size: 42px;
+  }
+
+  .members {
+    grid-template-columns: 1fr;
+  }
+}
