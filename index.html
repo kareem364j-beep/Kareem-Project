@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#080d1b">
 <title>Kareem Ahmed | Personal Website</title>
 
+
 <style>
 * {
   box-sizing: border-box;
@@ -329,6 +330,51 @@ body.light footer {
   font-weight: bold;
   font-size: 14px;
 }
+/* ظهور الكروت تدريجيًا */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* حركة الكروت */
+.card:hover,
+.small-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(70, 100, 255, .18);
+}
+
+/* حركة الأزرار */
+button,
+.btn,
+.hero-btn {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+button:hover,
+.btn:hover,
+.hero-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .card,
+  .small-card,
+  button,
+  .btn,
+  .hero-btn {
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
@@ -561,6 +607,31 @@ function toggleTheme() {
     btn.textContent = '☀️ الوضع النهاري';
   }
 }
+</script>
+<script>
+const animatedElements = document.querySelectorAll(
+  '.card, .small-card, .project-card'
+);
+
+animatedElements.forEach(element => {
+  element.classList.add('reveal');
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+animatedElements.forEach(element => {
+ element.classList.add("reveal");
+    observer.observe(element);
+});
 </script>
 </body>
 </html>
