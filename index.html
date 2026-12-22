@@ -3,120 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بحث التحول الرقمي والهوية | كيمو أحمد</title>
+<meta name="theme-color" content="#080d1b">
+<title>Kareem Ahmed | Personal Website</title>
+
 <style>
-* { box-sizing: border-box; }
-body { font-family: Arial; background: #0f0f1a; color: white; margin: 0; line-height: 1.9; }
-header { background: linear-gradient(135deg, #6c5ce7, #00b894); padding: 35px 20px; text-align: center; }
-header h1 { margin: 0; font-size: 32px; }
-header p { margin: 5px 0 20px; font-size: 18px; }
-nav a { display: inline-block; background: white; color: #6c5ce7; padding: 10px 22px; margin: 5px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 17px; }
-nav a:hover { background: #ffeaa7; }
-.hero { width: 100%; max-height: 380px; object-fit: cover; display: block; }
-.box { background: #1e1e2e; margin: 25px auto; padding: 30px; width: 92%; max-width: 850px; border-radius: 20px; }
-h2.title { text-align: center; color: #a29bfe; font-size: 25px; line-height: 1.6; }
-h3 { color: #00d2a8; margin-top: 35px; font-size: 22px; border-right: 5px solid #6c5ce7; padding-right: 12px; }
-p, li { font-size: 18px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d1b;
+  color: #f4f7ff;
+  line-height: 1.9;
+}
+
+:root {
+  --blue: #00c8ff;
+  --purple: #8065ff;
+  --card: #111a2d;
+  --text: #aebbd0;
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,13,27,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #24314a;
+  padding: 14px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  direction: ltr;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #dce6f5;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+/* Hero */
+.hero-section {
+  min-height: 550px;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 45px;
+  flex-wrap: wrap;
+  background:
+    radial-gradient(circle at 75% 40%, #182c59 0%, transparent 40%),
+    linear-gradient(135deg,#080d1b,#111a35);
+}
+
+.hero-content { max-width: 550px; }
+
+.badge {
+  display: inline-block;
+  padding: 5px 18px;
+  border: 1px solid #176a9a;
+  border-radius: 30px;
+  color: var(--blue);
+  background: #10253c;
+  font-size: 14px;
+}
+
+.hero-name {
+  direction: ltr;
+  font-size: clamp(40px,7vw,65px);
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+.hero-name span {
+  background: linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-content p {
+  color: var(--text);
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 11px 25px;
+  margin: 5px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#087ec4,#6554d9);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #087ec455;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--blue);
+}
+
+.kcircle {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 125px;
+  font-weight: bold;
+  direction: ltr;
+  background: radial-gradient(circle,#1c3261,#080d1b);
+  border: 3px solid var(--blue);
+  box-shadow: 0 0 35px #008cff55;
+  color: var(--blue);
+}
+
+/* Sections */
+.section {
+  max-width: 1000px;
+  width: 90%;
+  margin: 65px auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.section-title span { color: var(--blue); }
+
+.card {
+  background: var(--card);
+  border: 1px solid #243653;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 25px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+h2 { color: #dbeaff; }
+
+h3 {
+  color: var(--blue);
+  font-size: 21px;
+  margin: 30px 0 12px;
+  border-right: 4px solid var(--purple);
+  padding-right: 12px;
+}
+
+p, li {
+  color: var(--text);
+  font-size: 17px;
+}
+
 p { text-align: justify; }
-img.section { width: 100%; border-radius: 15px; margin: 15px 0; }
-.card { background: #2a2a40; padding: 20px; border-radius: 15px; margin: 15px 0; }
-.footer { text-align: center; color: #aaa; padding: 25px; }
-.btn { display: block; text-align: center; background: #6c5ce7; color: white; padding: 15px; border-radius: 15px; text-decoration: none; font-size: 20px; font-weight: bold; margin-top: 30px; }
-.hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:40px; padding:60px 20px; background:linear-gradient(135deg,#0f0c29,#302b63); color:white; text-align:center; }
-.badge { display:inline-block; background:#6c5ce7; padding:6px 16px; border-radius:20px; font-size:14px; }
-.hero-name { font-size:52px; margin:15px 0 10px; direction:ltr; }
-.hero-name span { background:linear-gradient(90deg,#00d2ff,#a55eea); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hero p { color:#ccc; font-size:18px; max-width:450px; line-height:1.8; }
-.hero-btn { display:inline-block; margin:8px; padding:12px 26px; border-radius:30px; background:#6c5ce7; color:white; text-decoration:none; font-weight:bold; }
-.hero-btn2 { background:transparent; border:2px solid #00d2ff; }
-.kcircle { width:230px; height:230px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:130px; font-weight:bold; font-family:Arial; background:radial-gradient(circle,#302b63,#0f0c29); border:4px solid #a55eea; box-shadow:0 0 40px #6c5ce7; }
-.kcircle span { background:linear-gradient(135deg,#00d2ff,#a55eea,#fd79a8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+ul { padding-right: 25px; }
+
+li { margin: 8px 0; }
+
+.section-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 18px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.small-card {
+  background: #14213a;
+  border: 1px solid #263b5b;
+  border-radius: 15px;
+  padding: 22px;
+  transition: .3s;
+}
+
+.small-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-5px);
+}
+
+.small-card h3 { margin-top: 0; }
+
+.btn {
+  display: inline-block;
+  text-align: center;
+  background: linear-gradient(90deg,#087ec4,#6554d9);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 25px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn:hover { transform: scale(1.04); }
+
+.center { text-align: center; }
+
+/* Footer */
+footer {
+  text-align: center;
+  background: #050914;
+  padding: 35px 15px;
+  border-top: 1px solid #24314a;
+  color: #8998b0;
+}
+
+footer strong { color: var(--blue); }
+
+/* Mobile */
+@media(max-width:650px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav-links a { font-size: 13px; }
+
+  .hero-section {
+    padding: 55px 6%;
+    text-align: center;
+  }
+
+  .hero-content p { text-align: center; }
+
+  .kcircle {
+    width: 165px;
+    height: 165px;
+    font-size: 90px;
+  }
+
+  .card { padding: 20px; }
+
+  .section-title { font-size: 25px; }
+}
 </style>
 </head>
+
 <body>
 
-
-<section 
-
-style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:40px; padding:60px 20px; background:linear-gradient(135deg,#0f0c29,#302b63); color:white; text-align:center;">
-<div>
-<span class="badge">مبرمج مبتدئ 🚀</span>
-<h1 class="hero-name">Kareem <span>Ahmed</span></h1>
-<p style="color:#ccc; font-size:18px; max-width:450px; line-height:1.8;">أنا كريم، بتعلم البرمجة وببني مشاريع حقيقية خطوة بخطوة، من أول صفحة لحد روبوت بيرد عليك 💬</p>
-<a class="hero-btn" href="robot.html">💬 كلم الروبوت</a>
-<a class="hero-btn hero-btn2" href="about.html">👤 اعرف عني</a>
-</div>
-<div class="kcircle"><span>K</span></div>
-</section>
-<header>
-<h1>موقعي الشخصي</h1>
-<p>أهلاً بيك في موقعي 👋</p>
 <nav>
-<a href="index.html">🏠 الرئيسية</a>
-<a href="ai.html">🤖 صفحة الـ AI</a>
-<a href="robot.html">💬 الروبوت</a>
-<a href="about.html">👤 عني</a>
+  <div class="logo">Kareem<span>.</span></div>
+
+  <div class="nav-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">عن الموقع</a>
+    <a href="#research">البحث</a>
+    <a href="ai.html">AI</a>
+    <a href="robot.html">الروبوت</a>
+    <a href="about.html">عني</a>
+  </div>
 </nav>
-</header>
-<img class="hero" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200" alt="التعليم">
 
-<div class="box">
-<h2 class="title">أثر تطبيق أساليب التحول الرقمي على تعزيز الهوية الثقافية واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية</h2>
+<!-- Main Hero -->
+<section class="hero-section" id="home">
 
-<h3>المقدمة</h3>
-<p>شهدت مصر في السنوات الأخيرة تحولاً كبيراً في منظومة التعليم، خاصة في المرحلة الثانوية، من خلال إدخال التابلت والمنصات الرقمية وبنك المعرفة المصري. ولم يعد التحول الرقمي مجرد وسيلة لتوصيل المعلومة، بل أصبح عاملاً مؤثراً في تشكيل وعي الطالب وثقافته ولغته وانتمائه. ويهدف هذا البحث إلى التعرف على أثر أساليب التحول الرقمي في تعزيز الهوية الثقافية واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية.</p>
+  <div class="hero-content">
+    <span class="badge">مبرمج مبتدئ 🚀</span>
 
-<h3>أولاً: التحول الرقمي في التعليم المصري</h3>
-<img class="section" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000" alt="التعلم الرقمي">
-<p>التحول الرقمي في التعليم يعني الانتقال من الاعتماد على الكتاب الورقي والتلقين، إلى بيئة تعليمية تفاعلية تعتمد على المنصات والمحتوى الرقمي والتعلم الذاتي.</p>
-<ul>
-<li>التابلت المدرسي في المرحلة الثانوية</li>
-<li>بنك المعرفة المصري الذي أُطلق عام 2016</li>
-<li>المنصات التعليمية مثل مدرستنا وحصص مصر</li>
-<li>الامتحانات الإلكترونية وبنوك الأسئلة</li>
-</ul>
+    <h1 class="hero-name">
+      Kareem <span>Ahmed</span>
+    </h1>
 
-<h3>ثانياً: الهوية الثقافية واللغوية</h3>
-<img class="section" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1000" alt="المكتبة والثقافة">
-<p>الهوية الثقافية هي شعور الطالب بالانتماء إلى مجتمعه المصري واعتزازه بتاريخه وقيمه وتراثه. أما الهوية اللغوية فهي ارتباطه باللغة العربية وقدرته على استخدامها استخداماً صحيحاً، لأن اللغة هي حاملة الثقافة والذاكرة.</p>
+    <p>
+      أنا كريم، بتعلم البرمجة وببني مشاريع حقيقية
+      خطوة بخطوة، وأسعى لتطوير مهاراتي في التكنولوجيا
+      والذكاء الاصطناعي.
+    </p>
 
-<h3>ثالثاً: الأثر الإيجابي ✅</h3>
-<div class="card">
-<ul>
-<li>نشر الثقافة والتراث المصري رقمياً عبر بنك المعرفة والمكتبات الرقمية</li>
-<li>تحويل الطالب من مستهلك للمحتوى إلى منتج له باللغة العربية</li>
-<li>تعزيز الانتماء ومعرفة التاريخ المصري بسهولة</li>
-<li>تنمية مهارات التحدث والكتابة الإبداعية</li>
-</ul>
-</div>
+    <a class="hero-btn" href="robot.html">💬 كلم الروبوت</a>
+    <a class="hero-btn secondary" href="about.html">👤 اعرف عني</a>
+  </div>
 
-<h3>رابعاً: الأثر السلبي والتحديات ⚠️</h3>
-<div class="card">
-<ul>
-<li>انتشار الفرانكو والعبارات الأجنبية بدلاً من العربية السليمة</li>
-<li>الانفتاح غير المنضبط على ثقافات أخرى قد يضعف القيم المحلية</li>
-<li>ضعف اللغة العربية بسبب الاعتماد على الاختصارات والرموز</li>
-<li>تفضيل المحتوى الترفيهي على المحتوى الثقافي والقراءة</li>
-</ul>
-</div>
+  <div class="kcircle">K</div>
 
-<h3>خامساً: كيف نعزز الهوية بالتحول الرقمي؟</h3>
-<ul>
-<li>إنتاج محتوى رقمي مصري جذاب باللغة العربية</li>
-<li>تكليف الطلاب بمشروعات رقمية عن التراث المصري</li>
-<li>تدريب المعلمين على توظيف المنصات لخدمة اللغة والثقافة</li>
-<li>الكتابة بالحروف العربية في الأبحاث والمنصات التعليمية</li>
-</ul>
+</section>
 
-<h3>الخاتمة</h3>
-<p>التحول الرقمي سلاح ذو حدين، فهو يفتح أمام الطالب أبواب المعرفة ويمنحه أدوات حديثة للتعبير عن هويته، لكنه قد يضعف ارتباطه بلغته وتراثه إذا غاب التوجيه. لذلك فإن تعزيز الهوية لا يكون برفض التكنولوجيا، بل بحسن توظيفها وجعل اللغة العربية والثقافة المصرية حاضرة بقوة في الفضاء الرقمي.</p>
+<!-- About -->
+<section class="section" id="about">
 
-<a class="btn" href="ai.html">روح لصفحة الـ AI 🤖</a>
-</div>
+  <h2 class="section-title">
+    مرحباً بك في <span>موقعي الشخصي</span>
+  </h2>
 
-<div class="footer">تم إعداد هذا الموقع بواسطة كيمو أحمد © 2026</div>
-<div style="text-align:center; padding:25px; font-size:20px; font-weight:bold; background:#1e1e2e;">
-للتواصل معي 📞 <a href="tel:+201061624894" style="color:#fd79a8; text-decoration:none;">01061624894</a>
-</div>
+  <div class="grid">
+
+    <div class="small-card">
+      <h3>💻 البرمجة</h3>
+      <p>أتعلم البرمجة وأعمل على تطوير مشروعات ويب جديدة.</p>
+    </div>
+
+    <div class="small-card">
+      <h3>🤖 الذكاء الاصطناعي</h3>
+      <p>مهتم باستكشاف تقنيات الذكاء الاصطناعي واستخداماتها.</p>
+    </div>
+
+    <div class="small-card">
+      <h3>📚 التعلم</h3>
+      <p>أؤمن بأن التعلم المستمر هو طريق النجاح والتطور.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Research -->
+<section class="section" id="research">
+
+  <h2 class="section-title">
+    مشاريعي و<span>أبحاثي</span>
+  </h2>
+
+  <div class="card">
+
+    <h2 class="center">
+      أثر تطبيق أساليب التحول الرقمي على تعزيز الهوية الثقافية
+      واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية
+    </h2>
+
+    <h3>المقدمة</h3>
+
+    <p>
+      شهدت مصر في السنوات الأخيرة تحولاً كبيراً في منظومة التعليم،
+      خاصة في المرحلة الثانوية، من خلال إدخال التابلت والمنصات
+      الرقمية وبنك المعرفة المصري. ولم يعد التحول الرقمي مجرد
+      وسيلة لتوصيل المعلومة، بل أصبح عاملاً مؤثراً في تشكيل وعي
+      الطالب وثقافته ولغته وانتمائه. ويهدف هذا البحث إلى التعرف
+      على أثر أساليب التحول الرقمي في تعزيز الهوية الثقافية
+      واللغوية لدى طلاب المرحلة الثانوية في المدارس المصرية.
+    </p>
+
+    <h3>أولاً: التحول الرقمي في التعليم المصري</h3>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+      alt="التعلم الرقمي">
+
+    <p>
+      التحول الرقمي في التعليم يعني الانتقال من الاعتماد على الكتاب
+      الورقي والتلقين، إلى بيئة تعليمية تفاعلية تعتمد على المنصات
+      والمحتوى الرقمي والتعلم الذاتي.
+    </p>
+
+    <ul>
+      <li>التابلت المدرسي في المرحلة الثانوية.</li>
+      <li>بنك المعرفة المصري الذي أُطلق عام 2016.</li>
+      <li>المنصات التعليمية مثل مدرستنا وحصص مصر.</li>
+      <li>الامتحانات الإلكترونية وبنوك الأسئلة.</li>
+    </ul>
+
+    <h3>ثانياً: الهوية الثقافية واللغوية</h3>
+
+    <img class="section-img"
+      src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1000"
+      alt="المكتبة والثقافة">
+
+    <p>
+      الهوية الثقافية هي شعور الطالب بالانتماء إلى مجتمعه المصري
+      واعتزازه بتاريخه وقيمه وتراثه. أما الهوية اللغوية فهي ارتباطه
+      باللغة العربية وقدرته على استخدامها استخداماً صحيحاً،
+      لأن اللغة هي حاملة الثقافة والذاكرة.
+    </p>
+
+    <h3>ثالثاً: الأثر الإيجابي ✅</h3>
+
+    <ul>
+      <li>نشر الثقافة والتراث المصري رقمياً عبر بنك المعرفة والمكتبات الرقمية.</li>
+      <li>تحويل الطالب من مستهلك للمحتوى إلى منتج له باللغة العربية.</li>
+      <li>تعزيز الانتماء ومعرفة التاريخ المصري بسهولة.</li>
+      <li>تنمية مهارات التحدث والكتابة الإبداعية.</li>
+    </ul>
+
+    <h3>رابعاً: الأثر السلبي والتحديات ⚠️</h3>
+
+    <ul>
+      <li>انتشار الفرانكو والعبارات الأجنبية بدلاً من العربية السليمة.</li>
+      <li>الانفتاح غير المنضبط على ثقافات أخرى قد يضعف القيم المحلية.</li>
+      <li>ضعف اللغة العربية بسبب الاعتماد على الاختصارات والرموز.</li>
+      <li>تفضيل المحتوى الترفيهي على المحتوى الثقافي والقراءة.</li>
+    </ul>
+
+    <h3>خامساً: كيف نعزز الهوية بالتحول الرقمي؟</h3>
+
+    <ul>
+      <li>إنتاج محتوى رقمي مصري جذاب باللغة العربية.</li>
+      <li>تكليف الطلاب بمشروعات رقمية عن التراث المصري.</li>
+      <li>تدريب المعلمين على توظيف المنصات لخدمة اللغة والثقافة.</li>
+      <li>الكتابة بالحروف العربية في الأبحاث والمنصات التعليمية.</li>
+    </ul>
+
+    <h3>الخاتمة</h3>
+
+    <p>
+      التحول الرقمي سلاح ذو حدين، فهو يفتح أمام الطالب أبواب
+      المعرفة ويمنحه أدوات حديثة للتعبير عن هويته، لكنه قد يضعف
+      ارتباطه بلغته وتراثه إذا غاب التوجيه. لذلك فإن تعزيز الهوية
+      لا يكون برفض التكنولوجيا، بل بحسن توظيفها وجعل اللغة
+      العربية والثقافة المصرية حاضرة بقوة في الفضاء الرقمي.
+    </p>
+
+    <div class="center">
+      <a class="btn" href="ai.html">
+        اكتشف صفحة الذكاء الاصطناعي 🤖
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>تم تصميم وتطوير الموقع بواسطة</p>
+  <strong>Kareem Ahmed © 2026</strong>
+  <p>رحلة التعلم والتطوير مستمرة 🚀</p>
+</footer>
+
 </body>
 </html>
