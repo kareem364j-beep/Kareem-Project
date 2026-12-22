@@ -3,93 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الروبوت | كيمو أحمد</title>
+<title>Kemo AI | روبوت كيمو</title>
+
 <style>
 * { box-sizing: border-box; }
-body { font-family: Arial; background: #0f0f1a; color: white; margin: 0; }
-header { background: linear-gradient(135deg, #6c5ce7, #00b894); padding: 35px 20px; text-align: center; }
-header h1 { margin: 0; font-size: 32px; }
-header p { margin: 5px 0 20px; font-size: 18px; }
-nav a { display: inline-block; background: white; color: #6c5ce7; padding: 10px 18px; margin: 5px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 16px; }
-.box { background: #1e1e2e; margin: 25px auto; padding: 20px; width: 94%; max-width: 800px; border-radius: 20px; }
-#chat { height: 380px; overflow-y: auto; padding: 10px; }
-.msg { padding: 12px 16px; border-radius: 18px; margin: 10px 0; font-size: 18px; line-height: 1.7; max-width: 85%; }
-.bot { background: #2a2a40; }
-.user { background: #6c5ce7; margin-right: auto; }
-.row { display: flex; gap: 10px; margin-top: 15px; }
-input { flex: 1; padding: 15px; border-radius: 15px; border: none; font-size: 18px; }
-button { background: #00b894; color: white; border: none; padding: 15px 25px; border-radius: 15px; font-size: 18px; font-weight: bold; cursor: pointer; }
-.hint { text-align: center; color: #aaa; font-size: 16px; line-height: 1.9; }
-.footer { text-align: center; color: #aaa; padding: 25px; }
+
+:root {
+  --bg: #0b1020;
+  --panel: #151d33;
+  --message: #202b45;
+  --text: #ffffff;
+  --muted: #aab5cc;
+  --accent: #735cff;
+  --green: #00cba0;
+}
+
+body.light {
+  --bg: #f1f4fb;
+  --panel: #ffffff;
+  --message: #e8edfa;
+  --text: #172039;
+  --muted: #68738a;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #4834a5, #007f79);
+}
+
+header h1 { margin: 0 0 10px; font-size: 32px; }
+header p { margin: 0 0 20px; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  background: white;
+  color: #5141b5;
+  padding: 10px 15px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.theme {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  border: 0;
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.container {
+  width: 94%;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.status {
+  text-align: center;
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+.chat-box {
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid #ffffff15;
+  box-shadow: 0 10px 35px #0002;
+}
+
+#chat {
+  height: 390px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.msg {
+  padding: 13px 16px;
+  border-radius: 17px;
+  margin: 12px 0;
+  max-width: 85%;
+  line-height: 1.8;
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot { background: var(--message); margin-left: auto; }
+.user { background: var(--accent); color: white; margin-right: auto; }
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.suggestions button {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #8884;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.send {
+  background: var(--green);
+  color: #06251e;
+  border: 0;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.actions button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.typing {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 5px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+@media(max-width:500px) {
+  header h1 { font-size: 26px; }
+  #chat { height: 350px; }
+  .msg { max-width: 95%; }
+}
 </style>
 </head>
+
 <body>
+
+<button class="theme" onclick="toggleTheme()">🌙 / ☀️</button>
+
 <header>
-<h1>روبوت كيمو 🤖</h1>
-<p>اتكلم مع الروبوت واسأله</p>
-<nav>
-<a href="index.html">🏠 البحث</a>
-<a href="ai.html">🤖 صفحة الـ AI</a>
-<a href="robot.html">💬 الروبوت</a>
-<a href="about.html">👤 عني</a>
-</nav>
+  <h1>🤖 Kemo AI</h1>
+  <p>مساعدك الذكي في عالم البرمجة والتكنولوجيا</p>
+
+  <nav>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="ai.html">🧠 الذكاء الاصطناعي</a>
+    <a href="robot.html">🤖 الروبوت</a>
+    <a href="about.html">👤 عني</a>
+  </nav>
 </header>
 
-<div class="box">
-<div id="chat">
-<div class="msg bot">🤖 أهلا بيك، أنا روبوت كيمو. اسألني عن البرمجة أو الذكاء الاصطناعي أو الموقع.</div>
-</div>
-<div class="row">
-<input id="text" placeholder="اكتب سؤالك هنا...">
-<button onclick="send()">ابعت</button>
-</div>
-<p class="hint">جرب تكتب: ازيك، يعني ايه برمجة، يعني ايه ذكاء اصطناعي، مين عمل الموقع، نكتة</p>
+<div class="container">
+  <div class="status">● الروبوت جاهز للمحادثة</div>
+
+  <div class="chat-box">
+    <div id="chat" aria-live="polite">
+      <div class="msg bot">
+        🤖 أهلاً بيك! أنا Kemo AI.
+        أقدر أساعدك في فهم البرمجة والذكاء الاصطناعي ومحتوى الموقع.
+        اسألني أي سؤال!
+      </div>
+    </div>
+
+    <div class="suggestions">
+      <button onclick="quickAsk('مين كريم أحمد؟')">مين كريم؟</button>
+      <button onclick="quickAsk('يعني إيه ذكاء اصطناعي؟')">الذكاء الاصطناعي</button>
+      <button onclick="quickAsk('يعني إيه HTML؟')">HTML</button>
+      <button onclick="quickAsk('إيه هي الروبوتات؟')">الروبوتات</button>
+      <button onclick="quickAsk('إيه مشاريع الموقع؟')">مشاريع الموقع</button>
+    </div>
+
+    <form class="input-row" onsubmit="sendMessage(event)">
+      <input id="text" type="text"
+        placeholder="اكتب سؤالك هنا..."
+        autocomplete="off">
+      <button class="send" type="submit">إرسال</button>
+    </form>
+
+    <div class="actions">
+      <button onclick="clearChat()">🗑️ مسح المحادثة</button>
+      <span class="typing" id="typing"></span>
+    </div>
+  </div>
 </div>
 
-<div class="footer">تم إعداد هذا الموقع بواسطة كيمو أحمد © 2026</div>
+<div class="footer">
+  تم إعداد الموقع بواسطة كريم أحمد © 2026
+</div>
 
 <script>
-function add(text, who) {
-  var chat = document.getElementById("chat");
-  var div = document.createElement("div");
+const chat = document.getElementById("chat");
+const input = document.getElementById("text");
+const typing = document.getElementById("typing");
+
+function addMessage(text, who) {
+  const div = document.createElement("div");
   div.className = "msg " + who;
   div.textContent = text;
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
 }
-function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-function reply(q) {
-q = q.toLowerCase();
-const brain = [
-{ k:["السلام عليكم","اهلا","هاي","صباح الخير","مساء الخير","ازيك"], r:["🤖 وعليكم السلام، نورت موقع كريم 👋","🤖 أهلاً أهلاً، عامل ايه؟ 😄","🤖 هاي! أنا كيمو، اسألني أي حاجة 💬"] },
-{ k:["عامل اي","اخبارك","عامل ايه","ايه الاخبار"], r:["🤖 تمام الحمد لله، انت عامل ايه؟ 😄","🤖 زي الفل، جاهز أرد عليك 💪","🤖 مبسوط إنك بتكلمني، اخبارك انت ايه؟"] },
-{ k:["اسمك اي","اسمك ايه","مين انت","انت مين"], r:["🤖 أنا روبوت كيمو، صاحب الموقع ده 😄","🤖 اسمي كيمو، وكريم هو اللي علمني أرد عليك"] },
-{ k:["مين اللي عملك","مين عملك","صاحب الموقع","مين كريم"], r:["🤖 كريم أحمد هو اللي عملني بكوده 💪","🤖 صاحبي كريم، بيتعلم برمجة وبنى الموقع ده بنفسه 🚀"] },
-{ k:["يعني اي برمجة","ايه البرمجة","برمجة"], r:["🤖 البرمجة إنك تكلم الكمبيوتر بلغته وتخليه يعمل اللي انت عايزه 💻","🤖 زي ما تبني لعبة بالمكعبات، بس بالمكعبات دي بتعمل مواقع وألعاب وتطبيقات 🧩"] },
-{ k:["ذكاء","ai","ذكاء اصطناعي"], r:["🤖 الذكاء الاصطناعي بيخلي الكمبيوتر يتعلم من البيانات ويساعدنا 🧠","🤖 أنا نسخة صغيرة منه، بتعلم كل ما كريم يزودني كلمات 😄"] },
-{ k:["html"], r:["🤖 HTML هي هيكل الصفحة، العناوين والصور والزرارير 🏗️","🤖 من غير HTML مفيش صفحة أصلاً، هي الأساس"] },
-{ k:["css"], r:["🤖 CSS هي الألوان والتنسيق، بتخلي الصفحة حلوة 🎨","🤖 CSS مسؤولة عن الشكل، الألوان وحجم الخط وكل ده"] },
-{ k:["javascript","جافا"], r:["🤖 JavaScript هي اللي بتخلي الصفحة تتحرك وترد عليك، زي ما أنا برد دلوقتي ⚡","🤖 أنا نفسي مكتوب بـ JavaScript 😄"] },
-{ k:["نكتة","ضحكني"], r:["🤖 مرة كمبيوتر راح للدكتور، قاله عندي فيروس 😂","🤖 ليه المبرمج بيحب الضلمة؟ عشان النور بيجيب bugs 🐛😂"] },
-{ k:["شكرا","تسلم"], r:["🤖 العفو، أي وقت 😄","🤖 تسلم انت إنك زورتني 👋"] },
-{ k:["باي","مع السلامة","سلام"], r:["🤖 مع السلامة، تعالى زورني تاني 👋","🤖 باي باي، هستناك 😄"] }
-];
-for (const item of brain) {
-if (item.k.some(word => q.includes(word))) return pick(item.r);
+
+function normalize(text) {
+  return text.toLowerCase()
+    .replace(/[ًٌٍَُِّْـ]/g, "")
+    .replace(/[؟?!.,،]/g, "")
+    .trim();
 }
-return pick(["🤖 لسه بتعلم، اسألني عن البرمجة أو HTML أو قولّي نكتة 😄","🤖 دي جديدة عليا، جرب تسألني اسمك ايه أو يعني اي برمجة 💬","🤖 كريم لسه بيعلمني، اسألني حاجة تانية"]);
+
+function getReply(question) {
+  const q = normalize(question);
+
+  const answers = [
+    {
+      keys: ["السلام عليكم", "اهلا", "هاي", "ازيك", "صباح الخير", "مساء الخير"],
+      reply: "وعليكم السلام! 👋 نورت موقع كريم. عامل إيه؟"
+    },
+    {
+      keys: ["اسمك", "مين انت", "انت مين"],
+      reply: "أنا Kemo AI 🤖، مساعد موقع كريم أحمد."
+    },
+    {
+      keys: ["مين كريم", "مين عمل الموقع", "صاحب الموقع", "كريم احمد"],
+      reply: "كريم أحمد هو صاحب الموقع، وبيتعلم البرمجة والذكاء الاصطناعي وبيطوّر مشاريعه بنفسه 🚀"
+    },
+    {
+      keys: ["برمجة", "يعني ايه برمجة"],
+      reply: "البرمجة هي كتابة أوامر وتعليمات للكمبيوتر عشان ينفذ مهام معينة، زي إنشاء المواقع والتطبيقات والألعاب 💻"
+    },
+    {
+      keys: ["ذكاء اصطناعي", "الذكاء الاصطناعي", "ai"],
+      reply: "الذكاء الاصطناعي هو مجال في التكنولوجيا بيطوّر أنظمة تقدر تنفذ مهام زي فهم اللغة وتحليل البيانات والتعرف على الصور 🧠"
+    },
+    {
+      keys: ["html"],
+      reply: "HTML هي لغة بناء صفحات الويب. بنستخدمها عشان نضيف العناوين والنصوص والصور والأزرار."
+    },
+    {
+      keys: ["css"],
+      reply: "CSS مسؤولة عن تصميم صفحات الويب، زي الألوان والخطوط والأحجام وترتيب العناصر 🎨"
+    },
+    {
+      keys: ["javascript", "جافاسكريبت", "جافا سكريبت"],
+      reply: "JavaScript لغة برمجة بتضيف التفاعل للمواقع، زي الأزرار والمحادثات والقوائم ⚡"
+    },
+    {
+      keys: ["روبوت", "روبوتات"],
+      reply: "الروبوت هو جهاز قابل للبرمجة لتنفيذ مهام معينة. بنشوفه في المصانع والطب والتعليم واستكشاف الفضاء 🤖"
+    },
+    {
+      keys: ["مشاريع الموقع", "محتوى الموقع", "صفحات الموقع"],
+      reply: "الموقع فيه صفحة رئيسية، وصفحة للذكاء الاصطناعي، وصفحة الروبوت، وصفحة للتعريف بكريم. وهنضيف معرض للمشاريع كمان!"
+    },
+    {
+      keys: ["مستقبل الذكاء الاصطناعي"],
+      reply: "مستقبل الذكاء الاصطناعي واعد، ومن تطبيقاته تطوير التعليم والطب والنقل ومساعدة الناس في إنجاز المهام."
+    },
+    {
+      keys: ["شكرا", "تسلم"],
+      reply: "العفو! سعيد إني قدرت أساعدك 😊"
+    },
+    {
+      keys: ["نكتة", "ضحكني"],
+      reply: "مرة مبرمج راح للدكتور قاله: عندي مشكلة في الذاكرة المؤقتة 😂"
+    }
+  ];
+
+  for (const item of answers) {
+    if (item.keys.some(key => q.includes(normalize(key)))) {
+      return item.reply;
+    }
+  }
+
+  return "سؤال جميل! 😊 لسه معلوماتي محدودة في النسخة الحالية. جرّب تسألني عن البرمجة أو HTML أو CSS أو الذكاء الاصطناعي أو الروبوتات.";
 }
-function send() {
-  var input = document.getElementById("text");
-  var q = input.value.trim();
-  if (q == "") return;
-  add(q, "user");
+
+function sendMessage(event) {
+  event.preventDefault();
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  addMessage(question, "user");
   input.value = "";
-  setTimeout(function() { add(reply(q.toLowerCase()), "bot"); }, 500);
+  typing.textContent = "الروبوت بيكتب...";
+
+  setTimeout(() => {
+    addMessage(getReply(question), "bot");
+    typing.textContent = "";
+  }, 650);
 }
-document.getElementById("text").addEventListener("keydown", function(e) {
-  if (e.key == "Enter") send();
-});
+
+function quickAsk(question) {
+  input.value = question;
+  input.focus();
+}
+
+function clearChat() {
+  chat.innerHTML = "";
+  addMessage("🤖 المحادثة بدأت من جديد! اسألني أي سؤال.", "bot");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
 </script>
+
 </body>
 </html>
