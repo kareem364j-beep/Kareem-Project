@@ -288,6 +288,47 @@ footer strong { color: var(--blue); }
 
   .section-title { font-size: 25px; }
 }
+/* Light Mode */
+body.light {
+  background: #f2f5fc;
+  color: #172039;
+  --card: #ffffff;
+  --text: #58657c;
+}
+
+body.light nav {
+  background: rgba(255,255,255,.96);
+  border-color: #dce3f0;
+}
+
+body.light .nav-links a { color: #26334d; }
+body.light .hero-section {
+  background: linear-gradient(135deg,#e9f2ff,#f5f0ff);
+}
+
+body.light .logo { color: #172039; }
+body.light h2 { color: #172039; }
+body.light .card,
+body.light .small-card {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+body.light footer {
+  background: #e8edf7;
+  border-color: #dce3f0;
+}
+
+.theme-btn {
+  background: var(--blue);
+  color: #07101f;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 13px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
 </style>
 </head>
 
@@ -300,10 +341,14 @@ footer strong { color: var(--blue); }
     <a href="#home">الرئيسية</a>
     <a href="#about">عن الموقع</a>
     <a href="#research">البحث</a>
+    <a href="#projects">مشاريعي</a>
     <a href="ai.html">AI</a>
     <a href="robot.html">الروبوت</a>
     <a href="about.html">عني</a>
   </div>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+  ☀️ الوضع النهاري
+</button>
 </nav>
 
 <!-- Main Hero -->
@@ -356,7 +401,47 @@ footer strong { color: var(--blue); }
 
   </div>
 </section>
+<!-- Projects Gallery -->
+<section class="section" id="projects">
 
+  <h2 class="section-title">
+    معرض <span>أعمالي ومشاريعي</span> 🚀
+  </h2>
+
+  <div class="grid">
+
+    <div class="small-card">
+      <img class="section-img"
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+        alt="تصميم موقع ويب">
+
+      <h3>💻 موقعي الشخصي</h3>
+      <p>موقع شخصي يعرض رحلتي في تعلم البرمجة والتكنولوجيا والذكاء الاصطناعي.</p>
+      <a class="btn" href="index.html">استكشف المشروع</a>
+    </div>
+
+    <div class="small-card">
+      <img class="section-img"
+        src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700"
+        alt="روبوت ذكي">
+
+      <h3>🤖 Kemo AI</h3>
+      <p>روبوت محادثة تفاعلي للإجابة عن الأسئلة المتعلقة بالبرمجة والتكنولوجيا.</p>
+      <a class="btn" href="robot.html">جرّب الروبوت</a>
+    </div>
+
+    <div class="small-card">
+      <img class="section-img"
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700"
+        alt="الذكاء الاصطناعي">
+
+      <h3>🧠 عالم الذكاء الاصطناعي</h3>
+      <p>صفحة تعليمية للتعرف على الذكاء الاصطناعي واستخداماته وتطبيقاته.</p>
+      <a class="btn" href="ai.html">استكشف الصفحة</a>
+    </div>
+
+  </div>
+</section>
 <!-- Research -->
 <section class="section" id="research">
 
@@ -466,6 +551,16 @@ footer strong { color: var(--blue); }
   <strong>Kareem Ahmed © 2026</strong>
   <p>رحلة التعلم والتطوير مستمرة 🚀</p>
 </footer>
-
+<script>
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const btn = document.getElementById('themeBtn');
+  if (document.body.classList.contains('light')) {
+    btn.textContent = '🌙 الوضع الليلي';
+  } else {
+    btn.textContent = '☀️ الوضع النهاري';
+  }
+}
+</script>
 </body>
 </html>
