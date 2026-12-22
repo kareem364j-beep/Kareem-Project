@@ -2,252 +2,187 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة الكورة</title>
 <style>
-  body { font-family: Arial; text-align: center; background: #111; color: #fff; padding: 25px; }
-  .box { max-width: 550px; margin: auto; background: #222; padding: 25px; border-radius: 15px; }
-  button { padding: 12px 18px; margin: 7px; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; }
-  .option { display: block; width: 90%; margin: 10px auto; background: #333; color: #fff; }
-  .option:hover { background: #444; }
-  .hint { background: #333; padding: 12px; margin: 10px 0; border-radius: 10px; }
-  input { width: 90%; padding: 12px; font-size: 18px; border-radius: 10px; border: none; text-align: center; }
-  #msg { font-size: 20px; min-height: 30px; }
+  *{box-sizing:border-box}
   body{
-  background:linear-gradient(135deg,#071a12,#0f5132,#198754) !important;
-  min-height:100vh;
-  margin:0;
-  padding:30px 15px;
-  box-sizing:border-box;
-}
-.box{
-  max-width:620px !important;
-  margin:30px auto !important;
-  padding:35px 25px !important;
-  background:rgba(255,255,255,.12) !important;
-  border:2px solid rgba(255,255,255,.35);
-  border-radius:30px !important;
-  box-shadow:0 20px 45px rgba(0,0,0,.4);
-  backdrop-filter:blur(8px);
-}
-h1,h2{
-  color:#fff !important;
-  font-size:46px !important;
-  margin:15px 0 30px !important;
-  text-shadow:0 4px 15px rgba(0,0,0,.5);
-}
-p{color:#fff !important;font-size:22px !important}
-button{
-  display:block;
-  width:100%;
-  margin:22px 0 !important;
-  padding:32px 15px !important;
-  font-size:38px !important;
-  font-weight:bold;
-  color:#fff !important;
-  background:linear-gradient(135deg,#16a34a,#065f46) !important;
-  border:2px solid rgba(255,255,255,.4) !important;
-  border-radius:25px !important;
-  box-shadow:0 12px 25px rgba(0,0,0,.35);
-  cursor:pointer;
-  transition:.25s;
-}
-button:hover{transform:translateY(-5px) scale(1.02)}
-button:nth-of-type(1)::before{
-  content:"🕵️‍♂️⚽";
-  display:block;
-  font-size:64px;
-  margin-bottom:12px;
-}
-button:nth-of-type(2)::before{
-  content:"❓🏆";
-  display:block;
-  font-size:64px;
-  margin-bottom:12px;
-}
-.option{
-  font-size:24px !important;
-  padding:18px 12px !important;
-}
-.option::before{content:none !important}
-input{
-  font-size:24px !important;
-  padding:16px !important;
-  border-radius:15px !important;
-  border:none !important;
-  width:85% !important;
-  text-align:center;
-}}
-body{
-  background:
-    radial-gradient(circle at top right,rgba(0,212,255,.45),transparent 35%),
-    radial-gradient(circle at bottom left,rgba(0,80,255,.5),transparent 40%),
-    linear-gradient(135deg,#020617,#082f6b,#0ea5e9) !important;
-  background-attachment:fixed !important;
-}
-.box{
-  background:rgba(8,25,55,.72) !important;
-  border:1px solid rgba(125,211,252,.55) !important;
-  box-shadow:0 0 35px rgba(14,165,233,.45),0 25px 50px rgba(0,0,0,.5) !important;
-}
-h1,h2{
-  background:linear-gradient(90deg,#fff,#7dd3fc,#38bdf8);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent !important;
-  text-shadow:none !important;
-}
-button{
-  background:linear-gradient(135deg,#0ea5e9,#1d4ed8) !important;
-  border:1px solid rgba(186,230,253,.7) !important;
-  box-shadow:0 0 22px rgba(14,165,233,.55),0 15px 30px rgba(0,0,0,.4) !important;
-}
-button:hover{
-  background:linear-gradient(135deg,#38bdf8,#2563eb) !important;
-  box-shadow:0 0 35px rgba(56,189,248,.85),0 18px 35px rgba(0,0,0,.45) !important;
-}
+    font-family:Arial;text-align:center;color:#fff;margin:0;padding:30px 15px;min-height:100vh;
+    background:radial-gradient(circle at top right,rgba(0,212,255,.45),transparent 35%),radial-gradient(circle at bottom left,rgba(0,80,255,.5),transparent 40%),linear-gradient(135deg,#020617,#082f6b,#0ea5e9);
+    background-attachment:fixed;
+  }
+  .box{max-width:620px;margin:30px auto;padding:35px 25px;background:rgba(8,25,55,.72);border:1px solid rgba(125,211,252,.55);border-radius:30px;box-shadow:0 0 35px rgba(14,165,233,.45),0 25px 50px rgba(0,0,0,.5)}
+  h1,h2{background:linear-gradient(90deg,#fff,#7dd3fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:42px;margin:15px 0 25px}
+  p{font-size:22px}
+  button{display:block;width:100%;margin:18px 0;padding:22px 15px;font-size:28px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#0ea5e9,#1d4ed8);border:1px solid rgba(186,230,253,.7);border-radius:25px;box-shadow:0 0 22px rgba(14,165,233,.55);cursor:pointer;transition:.25s}
+  button:hover{transform:translateY(-4px) scale(1.02);background:linear-gradient(135deg,#38bdf8,#2563eb)}
+  .option{font-size:22px;padding:16px 12px}
+  .hint{background:rgba(255,255,255,.12);padding:12px;margin:10px 0;border-radius:12px;font-size:19px}
+  input{width:90%;padding:15px;font-size:22px;border-radius:15px;border:none;text-align:center}
+  #msg{font-size:21px;min-height:32px}
 </style>
 </head>
 <body>
 <div class="box" id="app"></div>
-
 <script>
-const questions = [
-  {q:"من سجل هدف فوز ألمانيا في نهائي كأس العالم 2014 أمام الأرجنتين؟",o:["ميروسلاف كلوزه","ماريو غوتزه","توني كروس","توماس مولر"],a:1},
-  {q:"أي منتخب عربي كان أول من تأهل إلى دور الـ16 في كأس العالم؟",o:["السعودية","مصر","المغرب","الجزائر"],a:2},
-  {q:"أي نادٍ ألماني فاز بدوري أبطال أوروبا 1997 على حساب يوفنتوس؟",o:["شالكه","بوروسيا دورتموند","باير ليفركوزن","بايرن ميونخ"],a:1},
-  {q:"أي منتخب سجل أكبر عدد أهداف في نسخة واحدة من كأس العالم دون أن يتوج؟",o:["البرازيل 1950","فرنسا 1958","هولندا 1974","المجر 1954"],a:3},
-  {q:"أي نادٍ أوروبي كان أول من حقق الثلاثية القارية الكبرى في موسم واحد؟",o:["أياكس","إنتر ميلان","سلتيك","برشلونة"],a:2},
-  {q:"من سجل في نهائي كأس العالم ونهائي دوري الأبطال ونهائي أمم أوروبا؟",o:["جيرد مولر","إنييستا","زيدان","بنزيما"],a:0},
-  {q:"أي بطولة شهدت تتويج منتخب لم يتأهل من التصفيات وشارك بدل منتخب مستبعد سياسيًا؟",o:["أمم أفريقيا 2012","كأس آسيا 2007","أمم أوروبا 1992","كوبا أمريكا 2001"],a:2},
-  {q:"من صاحب أطول سلسلة لا هزيمة في الدوريات الخمسة الكبرى منذ التسعينيات؟",o:["يوفنتوس","ميلان","أرسنال","باير ليفركوزن"],a:1},
-  {q:"أي منتخب فاز بأول نسخة من كأس أمم أوروبا 1960؟",o:["ألمانيا الغربية","فرنسا","الاتحاد السوفيتي","إيطاليا"],a:2},
-  {q:"ما اسم ملعب ريال بيتيس؟",o:["رامون سانشيز بيزخوان","واندا ميتروبوليتانو","بينيتو فيامارين","سانتياغو برنابيو"],a:2},
-  {q:"ما اسم ملعب بيرنلي؟",o:["إيلاند رود","تيرف مور","كرافن كوتاج","برامال لين"],a:1},
-  {q:"من صاحب أكبر عدد مساهمات تهديفية في الدوريات الخمسة الكبرى موسم 2025-2026؟",o:["هالاند","مبابي","أوليسيه","هاري كين"],a:3},
-  {q:"من سجل الهدف الأول لإسبانيا ضد فرنسا في نصف نهائي كأس العالم 2026؟",o:["لامين يامال","ميكيل أويارزابال","بيدرو بورو","داني أولمو"],a:1}
+const questions=[
+{q:"من سجل هدف فوز ألمانيا في نهائي كأس العالم 2014 أمام الأرجنتين؟",o:["ميروسلاف كلوزه","ماريو غوتزه","توني كروس","توماس مولر"],a:1},
+{q:"أي منتخب عربي كان أول من تأهل إلى دور الـ16 في كأس العالم؟",o:["السعودية","مصر","المغرب","الجزائر"],a:2},
+{q:"أي نادٍ ألماني فاز بدوري أبطال أوروبا 1997 على حساب يوفنتوس؟",o:["شالكه","بوروسيا دورتموند","باير ليفركوزن","بايرن ميونخ"],a:1},
+{q:"أي منتخب سجل أكبر عدد أهداف في نسخة واحدة من كأس العالم دون أن يتوج؟",o:["البرازيل 1950","فرنسا 1958","هولندا 1974","المجر 1954"],a:3},
+{q:"أي نادٍ أوروبي كان أول من حقق الثلاثية القارية الكبرى في موسم واحد؟",o:["أياكس","إنتر ميلان","سلتيك","برشلونة"],a:2},
+{q:"من سجل في نهائي كأس العالم ونهائي دوري الأبطال ونهائي أمم أوروبا؟",o:["جيرد مولر","إنييستا","زيدان","بنزيما"],a:0},
+{q:"أي بطولة شهدت تتويج منتخب لم يتأهل من التصفيات وشارك بدل منتخب مستبعد سياسيًا؟",o:["أمم أفريقيا 2012","كأس آسيا 2007","أمم أوروبا 1992","كوبا أمريكا 2001"],a:2},
+{q:"من صاحب أطول سلسلة لا هزيمة في الدوريات الخمسة الكبرى منذ التسعينيات؟",o:["يوفنتوس","ميلان","أرسنال","باير ليفركوزن"],a:1},
+{q:"أي منتخب فاز بأول نسخة من كأس أمم أوروبا 1960؟",o:["ألمانيا الغربية","فرنسا","الاتحاد السوفيتي","إيطاليا"],a:2},
+{q:"ما اسم ملعب ريال بيتيس؟",o:["رامون سانشيز بيزخوان","واندا ميتروبوليتانو","بينيتو فيامارين","سانتياغو برنابيو"],a:2},
+{q:"ما اسم ملعب بيرنلي؟",o:["إيلاند رود","تيرف مور","كرافن كوتاج","برامال لين"],a:1},
+{q:"من صاحب أكبر عدد مساهمات تهديفية في الدوريات الخمسة الكبرى موسم 2025-2026؟",o:["هالاند","مبابي","أوليسيه","هاري كين"],a:3},
+{q:"من سجل الهدف الأول لإسبانيا ضد فرنسا في نصف نهائي كأس العالم 2026؟",o:["لامين يامال","ميكيل أويارزابال","بيدرو بورو","داني أولمو"],a:1}
 ];
-
-const players = [
-  {name:"ديدييه دروجبا",aliases:["دروجبا","drogba"],hints:["لعبت مع بارتيز وشنايدر ويايا توريه وهازارد وماتا وموسليرا","قدت فريقي للفوز بدوري أبطال أوروبا","أنا لاعب أفريقي ولست عربيًا","انتقلت من مارسيليا إلى تشيلسي وحققت المجد معهم"]},
-  {name:"إزري كونسا",aliases:["كونسا","konsa"],hints:["لعبت مع جريليش وأوديجارد ودوجلاس لويز وبيلينجهام وبن رحمة","انتقلت إلى بطل البريميرليج بسبب إصابة أحد اللاعبين","سجلت في فوز فريقي على باريس سان جيرمان في دوري الأبطال","في موسم 2020-2021 فضلت لحد يناير من غير ما حد يراوغني ويعدي مني"]},
-  {name:"محمد صلاح",aliases:["صلاح","salah"],hints:["لعبت مع توتي وهازارد ودي بروين وأليسون وفيرمينو وماني","سجلت في نهائي دوري أبطال أوروبا وفزت باللقب","أنا لاعب أفريقي عربي","انتقلت من روما إلى ليفربول سنة 2017"]},
-  {name:"لوكا مودريتش",aliases:["مودريتش","modric"],hints:["لعبت مع بيل ورونالدو وكروس وراكيتيتش ومانزوكيتش وفان دير فارت","فزت بالكرة الذهبية وكسرت احتكار ميسي ورونالدو","أنا لاعب وسط أوروبي وقائد منتخب بلدي","انتقلت من توتنهام إلى ريال مدريد"]},
-  {name:"فيرجيل فان دايك",aliases:["فان دايك","van dijk"],hints:["لعبت مع ماني ووانياما وأليسون وروبرتسون وتاديتش وفورستر","قائد فريقي وفزت معاه بالبريميرليج ودوري الأبطال","أنا مدافع أوروبي طويل وبقود منتخب بلدي","انتقلت من ساوثهامبتون إلى ليفربول بصفقة قياسية لمدافع"]},
-  {name:"كيفين دي بروين",aliases:["دي بروين","de bruyne"],hints:["لعبت مع هازارد وصلاح وأجويرو وهالاند وكورتوا ولوكاكو","فزت بالثلاثية مع فريقي سنة 2023","أنا لاعب وسط أوروبي مشهور بالتمريرات الحاسمة","لعبت لتشيلسي وفولفسبورج قبل مانشستر سيتي"]},
-  {name:"نجولو كانتي",aliases:["كانتي","kante"],hints:["لعبت مع محرز وفاردي وبوجبا وهازارد وجيرو ودرينكووتر","فزت بالبريميرليج موسمين ورا بعض مع فريقين مختلفين","أنا لاعب وسط دفاعي أوروبي فزت بكأس العالم","انتقلت من ليستر سيتي إلى تشيلسي"]}
+const players=[
+{name:"ديدييه دروجبا",aliases:["دروجبا","drogba"],wiki:"Didier Drogba",hints:["بدأت مسيرتي الاحترافية في فرنسا.","لعبت بجوار فرانك لامبارد وجون تيري.","سجلت في نهائي أوروبي مهم ثم حسمت اللقب بركلات الترجيح."]},
+{name:"كاكا",aliases:["kaka","ريكاردو كاكا"],wiki:"Kaká",hints:["لعبت في أكثر من دوري أوروبي كبير.","ارتديت القميص رقم 22 في نادٍ إيطالي شهير.","فزت بالكرة الذهبية عام 2007."]},
+{name:"زين الدين زيدان",aliases:["زيدان","zidane"],wiki:"Zinedine Zidane",hints:["لعبت في إيطاليا وإسبانيا.","حققت بطولة عالمية مع منتخب بلادي.","سجلت هدفًا شهيرًا في نهائي دوري أبطال أوروبا عام 2002."]},
+{name:"رونالدينيو",aliases:["ronaldinho"],wiki:"Ronaldinho",hints:["اشتهرت بالمهارات والتمريرات غير المتوقعة.","لعبت مع ميسي في بداية مسيرته.","فزت بالكرة الذهبية وكأس العالم."]},
+{name:"أندريا بيرلو",aliases:["بيرلو","pirlo"],wiki:"Andrea Pirlo",hints:["بدأت مسيرتي في مركز هجومي قبل الاستقرار في الوسط.","لعبت مع مالديني وبوفون.","فزت بكأس العالم 2006."]},
+{name:"تشافي",aliases:["xavi","تشافي هيرنانديز"],wiki:"Xavi",hints:["تخرجت من أكاديمية شهيرة في إسبانيا.","لعبت بجوار إنييستا وبوسكيتس.","فزت بكأس العالم 2010."]},
+{name:"أندريس إنييستا",aliases:["إنييستا","iniesta"],wiki:"Andrés Iniesta",hints:["كنت من أبرز لاعبي خط الوسط في جيلي.","سجلت هدفًا حاسمًا في نهائي عالمي.","هدفي منح إسبانيا كأس العالم 2010."]},
+{name:"تييري هنري",aliases:["هنري","henry"],wiki:"Thierry Henry",hints:["لعبت في أكثر من مركز هجومي.","ارتبط اسمي بفترة ذهبية لنادٍ في شمال لندن.","حققت لقب الدوري الإنجليزي دون هزيمة."]},
+{name:"جانلويجي بوفون",aliases:["بوفون","buffon"],wiki:"Gianluigi Buffon",hints:["بدأت مسيرتي الاحترافية في التسعينيات.","لعبت مع بيرلو وديل بييرو.","فزت بكأس العالم 2006."]},
+{name:"فيليب لام",aliases:["لام","lahm"],wiki:"Philipp Lahm",hints:["لعبت في مركزي الظهير وخط الوسط.","قضيت معظم مسيرتي مع نادٍ ألماني كبير.","كنت قائد ألمانيا عند الفوز بكأس العالم 2014."]},
+{name:"لوكا مودريتش",aliases:["مودريتش","modric"],wiki:"Luka Modrić",hints:["بدأت مسيرتي في كرواتيا قبل الانتقال إلى إنجلترا.","لعبت بجوار كروس وكاسيميرو.","فزت بالكرة الذهبية عام 2018."]},
+{name:"محمد صلاح",aliases:["صلاح","salah"],wiki:"Mohamed Salah",hints:["لعبت في سويسرا وإيطاليا قبل إنجلترا.","حققت أرقامًا تهديفية مميزة في الدوري الإنجليزي.","فزت بدوري أبطال أوروبا مع ليفربول."]},
+{name:"كيفين دي بروين",aliases:["دي بروين","de bruyne"],wiki:"Kevin De Bruyne",hints:["لعبت في ألمانيا قبل العودة إلى إنجلترا.","اشتهرت بصناعة الفرص والتمريرات الطويلة.","كنت من عناصر فريق حقق الثلاثية عام 2023."]},
+{name:"فيرجيل فان دايك",aliases:["فان دايك","van dijk"],wiki:"Virgil van Dijk",hints:["بدأت مسيرتي الاحترافية في هولندا.","لعبت في اسكتلندا ثم إنجلترا.","فزت بجائزة أفضل لاعب في إنجلترا."]},
+{name:"كيليان مبابي",aliases:["مبابي","mbappe"],wiki:"Kylian Mbappé",hints:["بدأت مسيرتي مع نادٍ فرنسي في الإمارة.","سجلت في نهائي كأس العالم مرتين.","فزت بكأس العالم 2018."]},
+{name:"إيرلينج هالاند",aliases:["هالاند","haaland"],wiki:"Erling Haaland",hints:["لعبت في النمسا وألمانيا قبل إنجلترا.","حققت رقمًا قياسيًا تهديفيًا في موسم واحد بالدوري الإنجليزي.","فزت بالثلاثية مع مانشستر سيتي عام 2023."]},
+{name:"لويس سواريز",aliases:["سواريز","suarez"],wiki:"Luis Suárez",hints:["لعبت في هولندا وإنجلترا وإسبانيا.","كونت ثلاثيًا هجوميًا شهيرًا مع ميسي ونيمار.","فزت بالحذاء الذهبي الأوروبي مرتين."]},
+{name:"نيمار",aliases:["neymar","نيمار جونيور"],wiki:"Neymar",hints:["بدأت مسيرتي الأوروبية في إسبانيا.","لعبت بجوار ميسي وسواريز.","فزت بدوري أبطال أوروبا عام 2015."]},
+{name:"كريم بنزيما",aliases:["بنزيما","benzema"],wiki:"Karim Benzema",hints:["بدأت مسيرتي الاحترافية في فرنسا.","لعبت سنوات طويلة بجوار كريستيانو رونالدو.","فزت بالكرة الذهبية عام 2022."]},
+{name:"سون هيونغ مين",aliases:["سون","son","سون هيونج مين"],wiki:"Son Heung-min",hints:["لعبت في ألمانيا قبل الانتقال إلى إنجلترا.","كونت ثنائيًا هجوميًا مميزًا مع هاري كين.","فزت بالحذاء الذهبي في الدوري الإنجليزي موسم 2021-2022."]}
 ];
+const app=document.getElementById("app");
+let qi=0,score=0,roundQuestions=[];
+let pi=0,hi=0,tries=2,done=false,playerImage=null,playerScore=0;
 
-const app = document.getElementById("app");
-let qi = 0, score = 0, roundQuestions = [];
-let pi = 0, hi = 0, tries = 2, done = false;
-
-function menu() {
-  app.innerHTML = `<h1>⚽ لعبة الكورة</h1>
-    <button onclick="startQuestions()">❓ الأسئلة</button>
-    <button onclick="startPlayers()">🕵️ خمن اللاعب</button>`;
+function menu(){
+  app.innerHTML=`<h1>⚽ لعبة الكورة</h1>
+  <button onclick="startQuestions()">❓🏆<br>الأسئلة</button>
+  <button onclick="startPlayers()">🕵️⚽<br>خمن اللاعب</button>`;
 }
-
-/* الأسئلة: 5 بس كل دور */
-function startQuestions() {
-  qi = 0;
-  score = 0;
-  roundQuestions = [...questions]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 5);
+function startQuestions(){
+  qi=0;score=0;
+  roundQuestions=[...questions].sort(()=>Math.random()-0.5).slice(0,5);
   showQuestion();
 }
-
-function showQuestion() {
-  if (qi >= roundQuestions.length) {
-    app.innerHTML = `<h1>🏆 خلص الدور</h1>
-      <p>نتيجتك: ${score} من ${roundQuestions.length}</p>
-      <button onclick="startQuestions()">العب دور تاني</button>
-      <button onclick="menu()">القائمة الرئيسية</button>`;
+function showQuestion(){
+  if(qi>=roundQuestions.length){
+    app.innerHTML=`<h1>🏆 خلص الدور</h1><p>نتيجتك: ${score} من ${roundQuestions.length}</p>
+    <button onclick="startQuestions()">العب دور تاني</button>
+    <button onclick="menu()">القائمة الرئيسية</button>`;
     return;
   }
-  const q = roundQuestions[qi];
-  app.innerHTML = `<h2>السؤال ${qi + 1} من ${roundQuestions.length}</h2>
-    <p>${q.q}</p>` +
-    q.o.map((o, i) => `<button class="option" onclick="answerQ(${i})">${o}</button>`).join("") +
-    `<p id="msg"></p>`;
+  const q=roundQuestions[qi];
+  app.innerHTML=`<h2>السؤال ${qi+1} من ${roundQuestions.length}</h2><p>${q.q}</p>`+
+  q.o.map((o,i)=>`<button class="option" onclick="answerQ(${i})">${o}</button>`).join("")+
+  `<p id="msg"></p>`;
 }
-
-function answerQ(i) {
-  const q = roundQuestions[qi];
-  const msg = document.getElementById("msg");
-  if (i === q.a) {
-    score++;
-    msg.textContent = "✅ إجابة صح!";
-  } else {
-    msg.textContent = "❌ غلط، الصح: " + q.o[q.a];
-  }
-  document.querySelectorAll(".option").forEach(b => b.disabled = true);
-  setTimeout(() => { qi++; showQuestion(); }, 1500);
+function answerQ(i){
+  const q=roundQuestions[qi],msg=document.getElementById("msg");
+  if(i===q.a){score++;msg.textContent="✅ إجابة صح!";}
+  else msg.textContent="❌ غلط، الصح: "+q.o[q.a];
+  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  setTimeout(()=>{qi++;showQuestion();},1500);
 }
-
-/* خمن اللاعب */
-function clean(t) {
-  return t.trim().toLowerCase()
-    .replace(/[إأآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/\s+/g, " ");
+function clean(v){
+  return v.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\s\-_.]/g,"").trim();
 }
-
-function startPlayers() { pi = 0; showPlayer(); }
-
-function showPlayer() {
-  if (pi >= players.length) {
-    app.innerHTML = `<h1>🏆 خلصت خمن اللاعب</h1>
-      <button onclick="startPlayers()">العب تاني</button>
-      <button onclick="menu()">القائمة الرئيسية</button>`;
+function startPlayers(){pi=0;playerScore=0;showPlayer();}
+function showPlayer(){
+  if(pi>=players.length){
+    app.innerHTML=`<h1>🏆 انتهت اللعبة!</h1><h2>نقاطك: ${playerScore} / ${players.length*20}</h2>
+    <button onclick="startPlayers()">العب تاني</button>
+    <button onclick="menu()">القائمة الرئيسية</button>`;
     return;
   }
-  hi = 0; tries = 2; done = false;
-  app.innerHTML = `<h2>🕵️ خمن اللاعب ${pi + 1} من ${players.length}</h2>
-    <p>المحاولات المتبقية: <b id="tries">2</b></p>
-    <div id="hints"></div>
-    <button id="hintBtn" onclick="nextHint()">التلميح اللي بعده</button><br>
-    <input id="answer" placeholder="اكتب اسم اللاعب"><br>
-    <button onclick="checkPlayer()">تأكيد الإجابة</button>
-    <p id="msg"></p>
-    <button id="nextBtn" style="display:none" onclick="pi++; showPlayer()">اللاعب اللي بعده</button>`;
-  nextHint();
+  hi=0;tries=2;done=false;playerImage=null;
+  app.innerHTML=`<h2>🕵️ خمن اللاعب ${pi+1} من ${players.length}</h2>
+  <p>⭐ نقاطك: ${playerScore}</p>
+  <p>المحاولات المتبقية: <b id="tries">2</b></p>
+  <div style="width:220px;height:220px;margin:15px auto;overflow:hidden;border-radius:15px;background:#111">
+  <canvas id="playerCanvas" width="220" height="220"></canvas></div>
+  <p id="imageStatus">جاري تحميل صورة اللاعب...</p>
+  <div id="hints"></div>
+  <button id="hintBtn" onclick="nextHint()">كشف التلميح التالي</button>
+  <input id="answer" placeholder="اكتب اسم اللاعب">
+  <button onclick="checkPlayer()">تأكيد الإجابة</button>
+  <p id="msg"></p>
+  <button id="nextBtn" style="display:none" onclick="pi++;showPlayer()">اللاعب التالي</button>`;
+  loadPlayerImage(players[pi].wiki);
 }
-
-function nextHint() {
-  const p = players[pi];
-  if (hi >= p.hints.length) return;
-  document.getElementById("hints").innerHTML +=
-    `<div class="hint">التلميح ${hi + 1}: ${p.hints[hi]}</div>`;
+function loadPlayerImage(title){
+  const status=document.getElementById("imageStatus");
+  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title))
+  .then(r=>{if(!r.ok)throw new Error();return r.json();})
+  .then(data=>{
+    if(!data.thumbnail)throw new Error();
+    const img=new Image();img.crossOrigin="anonymous";
+    img.onload=()=>{playerImage=img;drawPlayerImage(0.08);status.textContent="الصورة جاهزة! حاول تعرف اللاعب.";};
+    img.onerror=()=>status.textContent="تعذر تحميل الصورة، استخدم التلميحات.";
+    img.src=data.thumbnail.source;
+  }).catch(()=>status.textContent="الصورة غير متاحة، استخدم التلميحات.");
+}
+function drawPlayerImage(reveal){
+  const canvas=document.getElementById("playerCanvas");
+  if(!canvas||!playerImage)return;
+  const ctx=canvas.getContext("2d"),size=220;
+  const scale=Math.max(size/playerImage.width,size/playerImage.height);
+  const w=playerImage.width*scale,h=playerImage.height*scale;
+  ctx.clearRect(0,0,size,size);
+  ctx.drawImage(playerImage,(size-w)/2,(size-h)/2,w,h);
+  if(reveal<1){
+    const block=Math.max(3,Math.floor(30-reveal*27));
+    const temp=document.createElement("canvas");
+    temp.width=Math.ceil(size/block);temp.height=Math.ceil(size/block);
+    temp.getContext("2d").drawImage(canvas,0,0,temp.width,temp.height);
+    ctx.imageSmoothingEnabled=false;
+    ctx.clearRect(0,0,size,size);
+    ctx.drawImage(temp,0,0,size,size);
+    ctx.imageSmoothingEnabled=true;
+  }
+}
+function nextHint(){
+  if(done||hi>=players[pi].hints.length)return;
+  document.getElementById("hints").innerHTML+=`<div class="hint">التلميح ${hi+1}: ${players[pi].hints[hi]}</div>`;
   hi++;
-  if (hi >= p.hints.length)
-    document.getElementById("hintBtn").style.display = "none";
+  drawPlayerImage([0.18,0.35,1][hi-1]);
+  if(hi>=players[pi].hints.length)document.getElementById("hintBtn").style.display="none";
 }
-
-function checkPlayer() {
-  if (done) return;
-  const v = clean(document.getElementById("answer").value);
-  if (!v) return;
-  const p = players[pi];
-  const msg = document.getElementById("msg");
-
-  if ([p.name, ...p.aliases].some(a => clean(a) === v)) {
-    done = true;
-    msg.textContent = "✅ صح! هو " + p.name;
-    document.getElementById("nextBtn").style.display = "inline-block";
-  } else {
-    tries--;
-    document.getElementById("tries").textContent = tries;
-    if (tries > 0) {
-      msg.textContent = "❌ غلط، فاضلك محاولة واحدة";
-    } else {
-      done = true;
-      msg.textContent = "❌ خلصت المحاولات، الصح: " + p.name;
-      document.getElementById("nextBtn").style.display = "inline-block";
+function checkPlayer(){
+  if(done)return;
+  const value=clean(document.getElementById("answer").value);
+  if(!value)return;
+  const p=players[pi],msg=document.getElementById("msg");
+  if([p.name,...p.aliases].some(n=>clean(n)===value)){
+    done=true;
+    const points=[20,15,10,5][Math.min(hi,3)];
+    playerScore+=points;
+    msg.textContent=`✅ صح! +${points} نقطة. هو ${p.name}`;
+    drawPlayerImage(1);
+    document.getElementById("nextBtn").style.display="block";
+    document.getElementById("hintBtn").style.display="none";
+  }else{
+    tries--;document.getElementById("tries").textContent=tries;
+    if(tries>0)msg.textContent="❌ غلط! فاضلك محاولة واحدة.";
+    else{
+      done=true;msg.textContent="❌ خلصت المحاولات، الصح: "+p.name;
+      drawPlayerImage(1);
+      document.getElementById("nextBtn").style.display="block";
+      document.getElementById("hintBtn").style.display="none";
     }
   }
 }
-
 menu();
 </script>
 </body>
