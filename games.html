@@ -85,6 +85,7 @@ let pi=0,hi=0,tries=2,done=false,playerImage=null,playerScore=0;
 function menu(){
   stopTimers();
   app.innerHTML=`<h1>⚽ لعبة الكورة</h1>
+  <p>🏆 أفضل نتيجة في الأسئلة: ${localStorage.getItem("bestQ")||0}</p>
   <button onclick="startQuestions()">❓🏆<br>الأسئلة</button>
   <button onclick="startPlayers()">🕵️⚽<br>خمن اللاعب</button>`;
 }
