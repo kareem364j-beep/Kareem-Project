@@ -263,6 +263,30 @@ function showDailyResult(result){
     else navigator.clipboard.writeText(text).then(()=>this.textContent="اتنسخت ✅");
   };
 }
+// وسايل المساعدة
+let used={half:false,time:false};
+const oldStart=startQuestions,oldShow=showQuestion;
+startQuestions=function(){used={half:false,time:false};oldStart();};
+showQuestion=function(){
+  oldShow();
+  const msg=document.getElementById("msg");
+  if(!msg)return;
+  msg.insertAdjacentHTML("beforebegin",`${used.half?"":'<button class="help" onclick="useHalf(this)">✂️ احذف إجابتين</button>'}${used.time?"":'<button class="help" onclick="addTime(this)">⏳ زوّد 10 ثواني</button>'}`);
+};
+function useHalf(btn){
+  if(document.getElementById("msg").textContent)return;
+  used.half=true;btn.remove();
+  const correct=roundQuestions[qi].a;
+  const wrong=shuffle([0,1,2,3].filter(i=>i!==correct)).slice(0,2);
+  const options=document.querySelectorAll('[onclick^="answerQ"]');
+  wrong.forEach(i=>options[i].style.display="none");
+}
+function addTime(btn){
+  if(document.getElementById("msg").textContent)return;
+  used.time=true;btn.remove();
+  left+=10;
+  document.getElementById("time").textContent=left;
+}
 menu();
 </script>
 </body>
