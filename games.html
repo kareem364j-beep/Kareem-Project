@@ -89,13 +89,18 @@ function menu(){
   <button onclick="startPlayers()">🕵️⚽<br>خمن اللاعب</button>`;
 }
 function startQuestions(){
+  app.innerHTML=`<h1>اختار المستوى</h1>
+  <button onclick="playQuestions(1)">🟢 سهل</button>
+  <button onclick="playQuestions(2)">🟡 متوسط</button>
+  <button onclick="playQuestions(3)">🔴 صعب</button>
+  <button onclick="menu()">رجوع</button>`;
+}
+function playQuestions(level){
   qi=0;score=0;
-  stopTimers();
-  roundQuestions=shuffle([...questions]).slice(0,5).map(q=>{
-    const o=shuffle([...q.o]);
-    return {q:q.q,o,a:o.indexOf(q.o[q.a])};
-  });
+  const groups={1:[0,1,9,10],2:[2,6,8,12],3:[3,4,5,7,11]};
+  roundQuestions=groups[level].map(i=>questions[i]).sort(()=>Math.random()-0.5);
   showQuestion();
+}
 }
 function showQuestion(){
   if(qi>=roundQuestions.length){
