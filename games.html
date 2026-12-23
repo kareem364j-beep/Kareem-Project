@@ -287,6 +287,63 @@ function addTime(btn){
   left+=10;
   document.getElementById("time").textContent=left;
 }
+// الأصوات والاحتفال
+let audio;
+function tone(freq,start,len){
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+start;
+    o.frequency.value=freq;
+    g.gain.setValueAtTime(0.2,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+len);
+    o.connect(g);g.connect(audio.destination);
+    o.start(t);o.stop(t+len);
+  }catch(e){}
+}
+function sound(ok){
+  if(ok){tone(660,0,0.15);tone(990,0.12,0.25);}
+  else{tone(220,0,0.2);tone(160,0.18,0.35);}
+}
+function celebrate(){
+  [523,659,784,1047].forEach((f,i)=>tone(f,i*0.15,0.3));
+  for(let i=0;i<60;i++){
+    const c=document.createElement("div");
+    c.textContent=["🎉","⭐","⚽","🏆","🎊"][i%5];
+    c.style.cssText=`position:fixed;top:-40px;left:${Math.random()*95}%;font-size:28px;pointer-events:none;z-index:9`;
+    document.body.appendChild(c);
+    c.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${innerHeight+80}px) rotate(720deg)`}],
+      {duration:2000+Math.random()*2000,delay:Math.random()*800,fill:"forwards"});
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+const oldAnswer=answerQ;
+answerQ=function(i){
+  sound(i===roundQuestions[qi].a);
+  oldAnswer(i);
+};
+const oldCheck=checkPlayer;
+checkPlayer=function(){
+  const ask=!done&&clean(document.getElementById("answer").value);
+  oldCheck();
+  if(ask)sound(document.getElementById("msg").textContent.startsWith("✅"));
+};
+const oldDaily=checkDaily;
+checkDaily=function(){
+  if(!clean(document.getElementById("answer").value))return;
+  oldDaily();
+  const win=dMem[dKey].startsWith("✅");
+  if(win)celebrate();else sound(false);
+};
+const showQ2=showQuestion,showP2=showPlayer;
+showQuestion=function(){
+  showQ2();
+  if(qi>=roundQuestions.length&&score>=4)celebrate();
+};
+showPlayer=function(){
+  showP2();
+  if(pi>=players.length&&playerScore>=players.length*10)celebrate();
+};
 menu();
 </script>
 </body>
