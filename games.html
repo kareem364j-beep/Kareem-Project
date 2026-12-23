@@ -344,6 +344,56 @@ showPlayer=function(){
   showP2();
   if(pi>=players.length&&playerScore>=players.length*10)celebrate();
 };
+// صح ولا غلط
+const facts=[
+["هاكان شوكور سجل أسرع هدف في تاريخ كأس العالم بعد حوالي 11 ثانية.",true],
+["روجيه ميلا سجل في كأس العالم وعنده 42 سنة.",true],
+["نوتنجهام فورست فاز بدوري أبطال أوروبا مرات أكثر من الدوري الإنجليزي.",true],
+["أياكس فاز بكأس أوروبا 3 مرات متتالية في السبعينيات.",true],
+["الكاميرون أول منتخب أفريقي يصل لربع نهائي كأس العالم.",true],
+["مصر أول منتخب عربي وأفريقي يشارك في كأس العالم.",true],
+["زامبيا فازت بكأس أمم أفريقيا 2012.",true],
+["إبراهيموفيتش اعتزل من غير ما يفوز بدوري أبطال أوروبا.",true],
+["بوفون فاز بدوري أبطال أوروبا مرة واحدة.",false],
+["إنييستا فاز بالكرة الذهبية مرة واحدة.",false],
+["مارادونا لعب لنادي ريال مدريد.",false],
+["أوروغواي استضافت كأس العالم 1950.",false],
+["الدنمارك تأهلت لأمم أوروبا 1992 من التصفيات.",false],
+["هولندا فازت بكأس العالم مرة واحدة.",false],
+["أرسنال فاز بدوري أبطال أوروبا مرتين.",false],
+["جوست فونتين سجل 10 أهداف فقط في كأس العالم 1958.",false]
+];
+let tfList=[],tfi=0,tfScore=0;
+const menuBeforeTF=menu;
+menu=function(){
+  menuBeforeTF();
+  app.insertAdjacentHTML("beforeend",`<button onclick="startTF()">✔️❌<br>صح ولا غلط</button>`);
+};
+function startTF(){
+  stopTimers();
+  tfList=shuffle([...facts]).slice(0,5);tfi=0;tfScore=0;
+  showTF();
+}
+function showTF(){
+  if(tfi>=tfList.length){
+    app.innerHTML=`<h1>🏆 خلص الدور</h1><p>نتيجتك: ${tfScore} من 5</p>
+    <button onclick="startTF()">العب تاني</button>`+backBtn;
+    if(tfScore>=4)celebrate();
+    return;
+  }
+  app.innerHTML=`<h2>${tfi+1} من 5</h2><p>${tfList[tfi][0]}</p>
+  <button class="tf" onclick="answerTF(true)">✔️ صح</button>
+  <button class="tf" onclick="answerTF(false)">❌ غلط</button>
+  <p id="msg"></p>`+backBtn;
+}
+function answerTF(choice){
+  const ok=choice===tfList[tfi][1];
+  if(ok)tfScore++;
+  sound(ok);
+  document.getElementById("msg").textContent=ok?"✅ برافو!":"❌ للأسف";
+  document.querySelectorAll(".tf").forEach(b=>b.disabled=true);
+  nextTimer=setTimeout(()=>{tfi++;showTF();},1200);
+}
 menu();
 </script>
 </body>
