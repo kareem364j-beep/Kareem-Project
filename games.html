@@ -394,6 +394,54 @@ function answerTF(choice){
   document.querySelectorAll(".tf").forEach(b=>b.disabled=true);
   nextTimer=setTimeout(()=>{tfi++;showTF();},1200);
 }
+// مين الغريب
+const odds=[
+["تشافي","كاكا","مودريتش","رونالدينيو","الباقي فاز بالكرة الذهبية"],
+["مودريتش","ميسي","مبابي","إنييستا","الباقي فاز بكأس العالم"],
+["بوفون","كاكا","تشافي","رونالدينيو","الباقي فاز بدوري أبطال أوروبا"],
+["هنري","صلاح","سواريز","فان دايك","الباقي لعب لليفربول"],
+["كاكا","هنري","سواريز","نيمار","الباقي لعب لبرشلونة"],
+["مودريتش","دروجبا","صلاح","دي بروين","الباقي لعب لتشيلسي"],
+["إنييستا","بيرلو","بوفون","زيدان","الباقي لعب في الدوري الإيطالي"],
+["هالاند","لام","توني كروس","هاري كين","الباقي لعب لبايرن ميونخ"],
+["توتي","زيدان","بنزيما","مودريتش","الباقي لعب لريال مدريد"],
+["بنزيما","هالاند","غوتزه","ليفاندوفسكي","الباقي لعب لبوروسيا دورتموند"],
+["تشافي","رونالدينيو","نيمار","مبابي","الباقي لعب لباريس سان جيرمان"],
+["جيرارد","هنري","دروجبا","دي بروين","الباقي فاز بالدوري الإنجليزي"],
+["لامبارد","رونالدو","روني","بيكهام","الباقي لعب لمانشستر يونايتد"],
+["حازم إمام","أبو تريكة","محمد بركات","الخطيب","الباقي لعب للأهلي"]
+];
+let oList=[],oi=0,oScore=0,oNames=[];
+const menuBeforeOdd=menu;
+menu=function(){
+  menuBeforeOdd();
+  app.insertAdjacentHTML("beforeend",`<button onclick="startOdd()">🕵️<br>مين الغريب؟</button>`);
+};
+function startOdd(){
+  stopTimers();
+  oList=shuffle([...odds]).slice(0,5);oi=0;oScore=0;
+  showOdd();
+}
+function showOdd(){
+  if(oi>=oList.length){
+    app.innerHTML=`<h1>🏆 خلص الدور</h1><p>نتيجتك: ${oScore} من 5</p>
+    <button onclick="startOdd()">العب تاني</button>`+backBtn;
+    if(oScore>=4)celebrate();
+    return;
+  }
+  oNames=shuffle(oList[oi].slice(0,4));
+  app.innerHTML=`<h2>${oi+1} من 5</h2><p>مين الغريب؟</p>`+
+  oNames.map((n,i)=>`<button class="option odd" onclick="answerOdd(${i})">${n}</button>`).join("")+
+  `<p id="msg"></p>`+backBtn;
+}
+function answerOdd(i){
+  const item=oList[oi],ok=oNames[i]===item[0];
+  if(ok)oScore++;
+  sound(ok);
+  document.getElementById("msg").textContent=(ok?"✅ صح! ":"❌ الغريب هو "+item[0]+". ")+item[4];
+  document.querySelectorAll(".odd").forEach(b=>b.disabled=true);
+  nextTimer=setTimeout(()=>{oi++;showOdd();},2500);
+}
 menu();
 </script>
 </body>
