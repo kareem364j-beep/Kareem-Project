@@ -38,7 +38,14 @@ const questions=[
 {q:"ما اسم ملعب ريال بيتيس؟",o:["رامون سانشيز بيزخوان","واندا ميتروبوليتانو","بينيتو فيامارين","سانتياغو برنابيو"],a:2},
 {q:"ما اسم ملعب بيرنلي؟",o:["إيلاند رود","تيرف مور","كرافن كوتاج","برامال لين"],a:1},
 {q:"من صاحب أكبر عدد مساهمات تهديفية في الدوريات الخمسة الكبرى موسم 2025-2026؟",o:["هالاند","مبابي","أوليسيه","هاري كين"],a:3},
-{q:"من سجل الهدف الأول لإسبانيا ضد فرنسا في نصف نهائي كأس العالم 2026؟",o:["لامين يامال","ميكيل أويارزابال","بيدرو بورو","داني أولمو"],a:1}
+{q:"من سجل الهدف الأول لإسبانيا ضد فرنسا في نصف نهائي كأس العالم 2026؟",o:["لامين يامال","ميكيل أويارزابال","بيدرو بورو","داني أولمو"],a:1},
+{q:"أي منتخب فاز بأول كأس عالم 1930؟",o:["الأرجنتين","أوروغواي","البرازيل","إيطاليا"],a:1},
+{q:"أي دولة عربية استضافت كأس العالم 2022؟",o:["السعودية","الإمارات","قطر","المغرب"],a:2},
+{q:"أي منتخب هو الأكثر فوزًا بكأس العالم؟",o:["ألمانيا","إيطاليا","الأرجنتين","البرازيل"],a:3},
+{q:"أي منتخب فاز بأمم أفريقيا ثلاث مرات متتالية (2006 و2008 و2010)؟",o:["مصر","الكاميرون","غانا","نيجيريا"],a:0},
+{q:"ما اسم ملعب ليفربول؟",o:["أولد ترافورد","أنفيلد","ستامفورد بريدج","فيلا بارك"],a:1},
+{q:"أي نادٍ هو الأكثر فوزًا بدوري أبطال أوروبا؟",o:["ميلان","ليفربول","ريال مدريد","بايرن ميونخ"],a:2},
+{q:"من صاحب الرقم القياسي لأهداف كأس العالم في نسخة واحدة (13 هدفًا)؟",o:["جوست فونتين","بيليه","جيرد مولر","رونالدو"],a:0}
 ];
 const players=[
 {name:"ديدييه دروجبا",aliases:["دروجبا","drogba"],wiki:"Didier Drogba",hints:["بدأت مسيرتي الاحترافية في فرنسا.","لعبت بجوار فرانك لامبارد وجون تيري.","سجلت في نهائي أوروبي مهم ثم حسمت اللقب بركلات الترجيح."]},
@@ -52,7 +59,7 @@ const players=[
 {name:"جانلويجي بوفون",aliases:["بوفون","buffon"],wiki:"Gianluigi Buffon",hints:["بدأت مسيرتي الاحترافية في التسعينيات.","لعبت مع بيرلو وديل بييرو.","فزت بكأس العالم 2006."]},
 {name:"فيليب لام",aliases:["لام","lahm"],wiki:"Philipp Lahm",hints:["لعبت في مركزي الظهير وخط الوسط.","قضيت معظم مسيرتي مع نادٍ ألماني كبير.","كنت قائد ألمانيا عند الفوز بكأس العالم 2014."]},
 {name:"لوكا مودريتش",aliases:["مودريتش","modric"],wiki:"Luka Modrić",hints:["بدأت مسيرتي في كرواتيا قبل الانتقال إلى إنجلترا.","لعبت بجوار كروس وكاسيميرو.","فزت بالكرة الذهبية عام 2018."]},
-{name:"محمد صلاح",aliases:["صلاح","salah"],wiki:"Mohamed Salah",hints:["لعبت في سويسرا وإيطاليا قبل إنجلترا.","حققت أرقامًا تهديفية مميزة في الدوري الإنجليزي.","فزت بدوري أبطال أوروبا مع ليفربول."]},
+{name:"محمد صلاح",aliases:["صلاح","salah"],wiki:"Mohamed Salah",hints:["بدأت مشواري الأوروبي في سويسرا.","حققت أرقامًا تهديفية مميزة في الدوري الإنجليزي.","فزت بدوري أبطال أوروبا مع ليفربول."]},
 {name:"كيفين دي بروين",aliases:["دي بروين","de bruyne"],wiki:"Kevin De Bruyne",hints:["لعبت في ألمانيا قبل العودة إلى إنجلترا.","اشتهرت بصناعة الفرص والتمريرات الطويلة.","كنت من عناصر فريق حقق الثلاثية عام 2023."]},
 {name:"فيرجيل فان دايك",aliases:["فان دايك","van dijk"],wiki:"Virgil van Dijk",hints:["بدأت مسيرتي الاحترافية في هولندا.","لعبت في اسكتلندا ثم إنجلترا.","فزت بجائزة أفضل لاعب في إنجلترا."]},
 {name:"كيليان مبابي",aliases:["مبابي","mbappe"],wiki:"Kylian Mbappé",hints:["بدأت مسيرتي مع نادٍ فرنسي في الإمارة.","سجلت في نهائي كأس العالم مرتين.","فزت بكأس العالم 2018."]},
@@ -64,21 +71,36 @@ const players=[
 ];
 const app=document.getElementById("app");
 let qi=0,score=0,roundQuestions=[];
+let timer=null,nextTimer=null,left=15;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function stopTimers(){clearInterval(timer);clearTimeout(nextTimer);}
+function best(key,val){
+  let b=0;
+  try{b=Number(localStorage.getItem(key))||0;if(val>b){b=val;localStorage.setItem(key,b);}}catch(e){b=Math.max(b,val||0);}
+  return b;
+}
+const backBtn=`<button class="option" onclick="menu()">↩ القائمة الرئيسية</button>`;
 let pi=0,hi=0,tries=2,done=false,playerImage=null,playerScore=0;
 
 function menu(){
+  stopTimers();
   app.innerHTML=`<h1>⚽ لعبة الكورة</h1>
   <button onclick="startQuestions()">❓🏆<br>الأسئلة</button>
   <button onclick="startPlayers()">🕵️⚽<br>خمن اللاعب</button>`;
 }
 function startQuestions(){
   qi=0;score=0;
-  roundQuestions=[...questions].sort(()=>Math.random()-0.5).slice(0,5);
+  stopTimers();
+  roundQuestions=shuffle([...questions]).slice(0,5).map(q=>{
+    const o=shuffle([...q.o]);
+    return {q:q.q,o,a:o.indexOf(q.o[q.a])};
+  });
   showQuestion();
 }
 function showQuestion(){
   if(qi>=roundQuestions.length){
     app.innerHTML=`<h1>🏆 خلص الدور</h1><p>نتيجتك: ${score} من ${roundQuestions.length}</p>
+    <p>🥇 أعلى نتيجة: ${best("bestQ",score)}</p>
     <button onclick="startQuestions()">العب دور تاني</button>
     <button onclick="menu()">القائمة الرئيسية</button>`;
     return;
@@ -86,22 +108,29 @@ function showQuestion(){
   const q=roundQuestions[qi];
   app.innerHTML=`<h2>السؤال ${qi+1} من ${roundQuestions.length}</h2><p>${q.q}</p>`+
   q.o.map((o,i)=>`<button class="option" onclick="answerQ(${i})">${o}</button>`).join("")+
-  `<p id="msg"></p>`;
+  `<p>⏱️ <b id="time">15</b> ثانية</p><p id="msg"></p>`+backBtn;
+  left=15;
+  timer=setInterval(()=>{
+    document.getElementById("time").textContent=--left;
+    if(left<=0)answerQ(-1);
+  },1000);
 }
 function answerQ(i){
+  clearInterval(timer);
   const q=roundQuestions[qi],msg=document.getElementById("msg");
   if(i===q.a){score++;msg.textContent="✅ إجابة صح!";}
-  else msg.textContent="❌ غلط، الصح: "+q.o[q.a];
-  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  setTimeout(()=>{qi++;showQuestion();},1500);
+  else msg.textContent=(i<0?"⏰ الوقت خلص، الصح: ":"❌ غلط، الصح: ")+q.o[q.a];
+  document.querySelectorAll(".option:not([onclick='menu()'])").forEach(b=>b.disabled=true);
+  nextTimer=setTimeout(()=>{qi++;showQuestion();},1500);
 }
 function clean(v){
   return v.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\s\-_.]/g,"").trim();
 }
-function startPlayers(){pi=0;playerScore=0;showPlayer();}
+function startPlayers(){shuffle(players);pi=0;playerScore=0;showPlayer();}
 function showPlayer(){
   if(pi>=players.length){
     app.innerHTML=`<h1>🏆 انتهت اللعبة!</h1><h2>نقاطك: ${playerScore} / ${players.length*20}</h2>
+    <p>🥇 أعلى نتيجة: ${best("bestP",playerScore)}</p>
     <button onclick="startPlayers()">العب تاني</button>
     <button onclick="menu()">القائمة الرئيسية</button>`;
     return;
@@ -118,17 +147,18 @@ function showPlayer(){
   <input id="answer" placeholder="اكتب اسم اللاعب">
   <button onclick="checkPlayer()">تأكيد الإجابة</button>
   <p id="msg"></p>
-  <button id="nextBtn" style="display:none" onclick="pi++;showPlayer()">اللاعب التالي</button>`;
+  <button id="nextBtn" style="display:none" onclick="pi++;showPlayer()">اللاعب التالي</button>`+backBtn;
+  document.getElementById("answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkPlayer();});
   loadPlayerImage(players[pi].wiki);
 }
 function loadPlayerImage(title){
-  const status=document.getElementById("imageStatus");
+  const status=document.getElementById("imageStatus"),canvas=document.getElementById("playerCanvas");
   fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title))
   .then(r=>{if(!r.ok)throw new Error();return r.json();})
   .then(data=>{
     if(!data.thumbnail)throw new Error();
     const img=new Image();img.crossOrigin="anonymous";
-    img.onload=()=>{playerImage=img;drawPlayerImage(0.08);status.textContent="الصورة جاهزة! حاول تعرف اللاعب.";};
+    img.onload=()=>{if(!canvas.isConnected)return;playerImage=img;drawPlayerImage(done?1:[0.08,0.18,0.35,1][hi]);status.textContent="الصورة جاهزة! حاول تعرف اللاعب.";};
     img.onerror=()=>status.textContent="تعذر تحميل الصورة، استخدم التلميحات.";
     img.src=data.thumbnail.source;
   }).catch(()=>status.textContent="الصورة غير متاحة، استخدم التلميحات.");
