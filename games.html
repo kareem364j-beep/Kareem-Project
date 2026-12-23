@@ -213,6 +213,56 @@ function checkPlayer(){
     }
   }
 }
+// تحدي اليوم
+const oldMenu=menu;
+menu=function(){
+  oldMenu();
+  app.insertAdjacentHTML("beforeend",`<button onclick="startDaily()">📅<br>تحدي اليوم</button>`);
+};
+let dPlayer,dKey,dMem={};
+function startDaily(){
+  stopTimers();
+  const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+  dPlayer=[...players].sort((a,b)=>a.wiki.localeCompare(b.wiki))[day%players.length];
+  dKey="daily-"+day;
+  let saved=dMem[dKey];
+  try{saved=saved||localStorage.getItem(dKey);}catch(e){}
+  if(saved){showDailyResult(saved);return;}
+  hi=0;done=false;playerImage=null;
+  app.innerHTML=`<h2>📅 تحدي اليوم</h2><p>محاولة واحدة بس!</p>
+  <canvas id="playerCanvas" width="220" height="220"></canvas>
+  <p id="imageStatus">جاري تحميل صورة اللاعب...</p>
+  <div id="hints"></div>
+  <button id="hintBtn" onclick="dailyHint()">كشف التلميح التالي</button>
+  <input id="answer" placeholder="اكتب اسم اللاعب">
+  <button onclick="checkDaily()">تأكيد الإجابة</button>`+backBtn;
+  loadPlayerImage(dPlayer.wiki);
+}
+function dailyHint(){
+  if(hi>=dPlayer.hints.length)return;
+  document.getElementById("hints").innerHTML+=`<div class="hint">${dPlayer.hints[hi]}</div>`;
+  hi++;
+  drawPlayerImage([0.08,0.18,0.35,1][hi]);
+  if(hi>=dPlayer.hints.length)document.getElementById("hintBtn").style.display="none";
+}
+function checkDaily(){
+  const value=clean(document.getElementById("answer").value);
+  if(!value)return;
+  const win=[dPlayer.name,...dPlayer.aliases].some(n=>clean(n)===value);
+  const result=win?`✅ عرفته بعد ${hi} تلميحات`:"❌ ما عرفتوش";
+  dMem[dKey]=result;
+  try{localStorage.setItem(dKey,result);}catch(e){}
+  showDailyResult(result);
+}
+function showDailyResult(result){
+  app.innerHTML=`<h2>📅 تحدي اليوم</h2><p>${result}</p><p>اللاعب: ${dPlayer.name}</p><p>تعالى بكرة للاعب جديد 👋</p>
+  <button id="shareBtn">📤 شارك نتيجتك</button>`+backBtn;
+  document.getElementById("shareBtn").onclick=function(){
+    const text="تحدي اليوم ⚽ "+result+"\n"+location.href;
+    if(navigator.share)navigator.share({text}).catch(()=>{});
+    else navigator.clipboard.writeText(text).then(()=>this.textContent="اتنسخت ✅");
+  };
+}
 menu();
 </script>
 </body>
