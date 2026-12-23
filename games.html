@@ -101,7 +101,7 @@ function playQuestions(level){
   roundQuestions=groups[level].map(i=>questions[i]).sort(()=>Math.random()-0.5);
   showQuestion();
 }
-}
+
 function showQuestion(){
   if(qi>=roundQuestions.length){
     app.innerHTML=`<h1>🏆 خلص الدور</h1><p>نتيجتك: ${score} من ${roundQuestions.length}</p>
