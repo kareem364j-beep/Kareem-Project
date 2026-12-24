@@ -5,21 +5,248 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة الكورة</title>
 <style>
-  *{box-sizing:border-box}
-  body{
-    font-family:Arial;text-align:center;color:#fff;margin:0;padding:30px 15px;min-height:100vh;
-    background:radial-gradient(circle at top right,rgba(0,212,255,.45),transparent 35%),radial-gradient(circle at bottom left,rgba(0,80,255,.5),transparent 40%),linear-gradient(135deg,#020617,#082f6b,#0ea5e9);
-    background-attachment:fixed;
+  * {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #070914;
+  --card: #111629;
+  --blue: #2563eb;
+  --cyan: #22d3ee;
+  --purple: #8b5cf6;
+  --text: #f8fafc;
+  --muted: #9ca3af;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: var(--text);
+  margin: 0;
+  padding: 25px 15px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #172554 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, #312e81 0, transparent 30%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+#app {
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+.box {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 30px 22px;
+  background: rgba(17, 22, 41, .88);
+  border: 1px solid rgba(96, 165, 250, .25);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 50px);
+  background: linear-gradient(90deg, #fff, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 20px 0;
+}
+
+h2 {
+  font-size: clamp(25px, 5vw, 34px);
+  color: #7dd3fc;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  padding: 17px 15px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+  border: 1px solid rgba(147, 197, 253, .25);
+  border-radius: 17px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, .16);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, .3);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.option {
+  font-size: 19px;
+  padding: 15px;
+  background: #18233e;
+}
+
+.option:hover {
+  background: #263c68;
+}
+
+.hint {
+  background: #1b2945;
+  border: 1px solid #334e78;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+input {
+  width: 95%;
+  padding: 16px;
+  margin: 12px 0;
+  font-size: 19px;
+  border-radius: 13px;
+  border: 1px solid #334155;
+  background: #0b1223;
+  color: white;
+  text-align: center;
+  outline: none;
+}
+
+input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px #2563eb55;
+}
+
+#msg {
+  font-size: 20px;
+  min-height: 32px;
+  color: #67e8f9;
+}
+
+.help {
+  background: linear-gradient(135deg, #7c3aed, #4338ca);
+  font-size: 16px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.game-card {
+  min-height: 190px;
+  padding: 24px 16px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #17213b, #101426);
+  border: 1px solid #334155;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.game-card:hover {
+  transform: translateY(-7px);
+  border-color: #38bdf8;
+  box-shadow: 0 12px 35px #2563eb33;
+}
+
+.game-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.game-card h3 {
+  margin: 5px 0;
+  font-size: 22px;
+  color: #fff;
+}
+
+.game-card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+
+.menu-header {
+  padding: 25px 10px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #172554, #312e81, #164e63);
+  border: 1px solid #475569;
+}
+
+.menu-header p {
+  color: #cbd5e1;
+  font-size: 17px;
+}
+
+.menu-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat {
+  background: #111c32;
+  border: 1px solid #334155;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+#playerCanvas {
+  max-width: 100%;
+  border-radius: 15px;
+}
+
+@media(max-width: 550px) {
+  body {
+    padding: 12px 10px;
   }
-  .box{max-width:620px;margin:30px auto;padding:35px 25px;background:rgba(8,25,55,.72);border:1px solid rgba(125,211,252,.55);border-radius:30px;box-shadow:0 0 35px rgba(14,165,233,.45),0 25px 50px rgba(0,0,0,.5)}
-  h1,h2{background:linear-gradient(90deg,#fff,#7dd3fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:42px;margin:15px 0 25px}
-  p{font-size:22px}
-  button{display:block;width:100%;margin:18px 0;padding:22px 15px;font-size:28px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#0ea5e9,#1d4ed8);border:1px solid rgba(186,230,253,.7);border-radius:25px;box-shadow:0 0 22px rgba(14,165,233,.55);cursor:pointer;transition:.25s}
-  button:hover{transform:translateY(-4px) scale(1.02);background:linear-gradient(135deg,#38bdf8,#2563eb)}
-  .option{font-size:22px;padding:16px 12px}
-  .hint{background:rgba(255,255,255,.12);padding:12px;margin:10px 0;border-radius:12px;font-size:19px}
-  input{width:90%;padding:15px;font-size:22px;border-radius:15px;border:none;text-align:center}
-  #msg{font-size:21px;min-height:32px}
+
+  .box {
+    padding: 22px 15px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .game-card {
+    min-height: 155px;
+  }
+
+  button {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 <body>
@@ -528,6 +755,75 @@ function answerOdd(i){
   document.querySelectorAll(".odd").forEach(b=>b.disabled=true);
   nextTimer=setTimeout(()=>{oi++;showOdd();},2500);
 }
+menu = function() {
+  stopTimers();
+
+  app.innerHTML = `
+    <div class="menu-header">
+      <h1>⚽ KEMO GAMES</h1>
+      <p>اختبر معلوماتك الكروية وتحدى نفسك!</p>
+
+      <div class="menu-stats">
+        <div class="stat">
+          🏆 أفضل نتيجة: ${localStorage.getItem("bestQ") || 0}
+        </div>
+        <div class="stat">
+          🕵️ أفضل نتيجة تخمين: ${localStorage.getItem("bestP") || 0}
+        </div>
+        <div class="stat">
+          🎮 7 ألعاب مختلفة
+        </div>
+      </div>
+    </div>
+
+    <h2>اختر لعبتك</h2>
+
+    <div class="game-grid">
+
+      <div class="game-card" onclick="startQuestions()">
+        <div class="game-icon">🏆</div>
+        <h3>تحدي الأسئلة</h3>
+        <p>اختبر معلوماتك في كرة القدم بثلاثة مستويات.</p>
+      </div>
+
+      <div class="game-card" onclick="spinWheel()">
+        <div class="game-icon">🎡</div>
+        <h3>عجلة الأندية</h3>
+        <p>لف العجلة واختبر معلوماتك عن الأندية.</p>
+      </div>
+
+      <div class="game-card" onclick="startPlayers()">
+        <div class="game-icon">🕵️</div>
+        <h3>خمن اللاعب</h3>
+        <p>اعرف اللاعب من صورته والتلميحات.</p>
+      </div>
+
+      <div class="game-card" onclick="startDaily()">
+        <div class="game-icon">📅</div>
+        <h3>تحدي اليوم</h3>
+        <p>لاعب جديد كل يوم ومحاولة واحدة.</p>
+      </div>
+
+      <div class="game-card" onclick="startTF()">
+        <div class="game-icon">✔️</div>
+        <h3>صح ولا غلط</h3>
+        <p>اختبر معلوماتك في حقائق كروية متنوعة.</p>
+      </div>
+
+      <div class="game-card" onclick="startOdd()">
+        <div class="game-icon">🧩</div>
+        <h3>مين الغريب؟</h3>
+        <p>اكتشف اللاعب المختلف بين الأربعة.</p>
+      </div>
+
+    </div>
+
+    <p style="color:#64748b;font-size:14px;margin-top:30px">
+      KEMO GAMES © 2026
+    </p>
+  `;
+};
+
 menu();
 </script>
 </body>
