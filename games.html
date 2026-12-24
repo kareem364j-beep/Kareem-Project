@@ -247,6 +247,64 @@ input:focus {
     font-size: 18px;
   }
 }
+.profile-card {
+  margin: 22px 0;
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #172554, #312e81);
+  border: 1px solid #6366f1;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #4f46e555;
+}
+
+.profile-avatar {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #38bdf8;
+  font-size: 38px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.profile-stat {
+  padding: 18px 10px;
+  background: #17213b;
+  border: 1px solid #334155;
+  border-radius: 15px;
+}
+
+.profile-stat strong {
+  display: block;
+  color: #67e8f9;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.profile-stat span {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.profile-name {
+  font-size: 25px;
+  color: #fff;
+  margin: 12px 0;
+}
 </style>
 </head>
 <body>
@@ -822,6 +880,207 @@ menu = function() {
       KEMO GAMES © 2026
     </p>
   `;
+};
+
+// =================================
+// KEMO GAMES - PROFILE SYSTEM
+// =================================
+
+function getProfileData() {
+  try {
+    return JSON.parse(localStorage.getItem("kemoProfile")) || {
+      name: "لاعب جديد",
+      gamesPlayed: 0,
+      questions: 0,
+      wheel: 0,
+      players: 0,
+      daily: 0,
+      trueFalse: 0,
+      odd: 0
+    };
+  } catch(e) {
+    return {
+      name: "لاعب جديد",
+      gamesPlayed: 0,
+      questions: 0,
+      wheel: 0,
+      players: 0,
+      daily: 0,
+      trueFalse: 0,
+      odd: 0
+    };
+  }
+}
+
+function saveProfileData(data) {
+  try {
+    localStorage.setItem("kemoProfile", JSON.stringify(data));
+  } catch(e) {}
+}
+
+function recordGame(type) {
+  const data = getProfileData();
+  data.gamesPlayed++;
+  data[type] = (data[type] || 0) + 1;
+  saveProfileData(data);
+}
+
+function safeProfileText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function changeProfileName() {
+  const data = getProfileData();
+  const newName = prompt("اكتب اسمك الجديد:", data.name);
+
+  if (newName && newName.trim()) {
+    data.name = newName.trim().slice(0, 25);
+    saveProfileData(data);
+    openProfile();
+  }
+}
+
+function openProfile() {
+  const data = getProfileData();
+
+  const bestQuestions = Number(localStorage.getItem("bestQ")) || 0;
+  const bestPlayers = Number(localStorage.getItem("bestP")) || 0;
+  const totalBest = bestQuestions + bestPlayers;
+
+  app.innerHTML = `
+    <h1>👤 الملف الشخصي</h1>
+
+    <div class="profile-card" style="cursor:default">
+      <div class="profile-avatar">⚽</div>
+      <div class="profile-name">
+        ${safeProfileText(data.name)}
+      </div>
+      <p>مرحباً بك في KEMO GAMES</p>
+      <button onclick="changeProfileName()">✏️ تغيير الاسم</button>
+    </div>
+
+    <h2>📊 إحصائياتك</h2>
+
+    <div class="profile-stats">
+      <div class="profile-stat">
+        <strong>${data.gamesPlayed}</strong>
+        <span>مرات اللعب</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${totalBest}</strong>
+        <span>مجموع أفضل النتائج</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${bestQuestions}</strong>
+        <span>أفضل نتيجة أسئلة</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${bestPlayers}</strong>
+        <span>أفضل نتيجة تخمين</span>
+      </div>
+    </div>
+
+    <h2>🎮 الألعاب التي لعبتها</h2>
+
+    <div class="profile-stats">
+      <div class="profile-stat">
+        <strong>${data.questions}</strong>
+        <span>تحدي الأسئلة</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${data.wheel}</strong>
+        <span>عجلة الأندية</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${data.players}</strong>
+        <span>خمن اللاعب</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${data.daily}</strong>
+        <span>تحدي اليوم</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${data.trueFalse}</strong>
+        <span>صح ولا غلط</span>
+      </div>
+
+      <div class="profile-stat">
+        <strong>${data.odd}</strong>
+        <span>مين الغريب؟</span>
+      </div>
+    </div>
+
+    <p style="color:#94a3b8;font-size:14px">
+      يتم حفظ إحصائياتك على هذا الجهاز.
+    </p>
+
+    <button onclick="menu()">↩ القائمة الرئيسية</button>
+  `;
+}
+
+// تسجيل مرات بدء الألعاب
+const profileOldPlayQuestions = playQuestions;
+playQuestions = function(level) {
+  recordGame("questions");
+  profileOldPlayQuestions(level);
+};
+
+const profileOldSpinWheel = spinWheel;
+spinWheel = function() {
+  recordGame("wheel");
+  profileOldSpinWheel();
+};
+
+const profileOldStartPlayers = startPlayers;
+startPlayers = function() {
+  recordGame("players");
+  profileOldStartPlayers();
+};
+
+const profileOldStartDaily = startDaily;
+startDaily = function() {
+  recordGame("daily");
+  profileOldStartDaily();
+};
+
+const profileOldStartTF = startTF;
+startTF = function() {
+  recordGame("trueFalse");
+  profileOldStartTF();
+};
+
+const profileOldStartOdd = startOdd;
+startOdd = function() {
+  recordGame("odd");
+  profileOldStartOdd();
+};
+
+// إضافة الملف الشخصي إلى القائمة الرئيسية
+const profileOldMenu = menu;
+
+menu = function() {
+  profileOldMenu();
+
+  app.insertAdjacentHTML("beforeend", `
+    <div class="profile-card" onclick="openProfile()">
+      <div class="profile-avatar">👤</div>
+      <h2>الملف الشخصي</h2>
+      <p>شوف نتائجك وإحصائياتك وإنجازاتك</p>
+    </div>
+  `);
 };
 
 menu();
